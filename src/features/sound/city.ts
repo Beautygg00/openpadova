@@ -43,7 +43,7 @@ export class City {
   constructor(private m: Mix, private need: (n: string) => boolean, lots: number[] = LOTS.high) {
     const [nc, nv, ns, nm, nf, nl] = lots; this.mouths = new Mouths(m, need, nm, nf); for (let k = 0; k < ns; k++) this.singles.push(new Single(m)); for (let k = 0; k < nl; k++) this.sides.push(m.strip()); for (let k = 0; k < nc; k++) this.cars.push(new Vehicle(m, need, this.sides)); for (let k = 0; k < nv; k++) this.voices.push(new Voice(m, () => .15 + .85 * this.near.life, () => this.tunes));
     const bed = (n: string, trim: number, echo = 0, slow = .6) => { this.beds[n] = new Bed(m, n, b => void need(b), trim, slow, echo); };
-    bed('far', .3); bed('near', .4); bed('drizzle', .7); bed('downpour', .62, .1); bed('hood', .55); bed('awning', .7); bed('gutter', .5); bed('river', .8); bed('weir', 1.3); bed('branches', .7, 0, 1.2);
+    bed('far', .16); bed('near', .16); bed('drizzle', .7); bed('downpour', .62, .1); bed('hood', .55); bed('awning', .7); bed('gutter', .5); bed('river', .8); bed('weir', 1.3); bed('branches', .7, 0, 1.2);
     bed('town', .1); bed('green', .16); bed('quay', .15); bed('nightair', .1); bed('mway', .42, 0, 1.5); bed('roofrain', .7);
   }
   frame(n: Now, t: number) {

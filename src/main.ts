@@ -70,22 +70,23 @@ async function boot() {
     await Promise.all(waits); all = true; })();
   if (!features.some(f => f.name === 'light')) { const l = new THREE.DirectionalLight(0xfff1dd, 3.2); l.position.copy(sun).multiplyScalar(100); scene.add(l, new THREE.HemisphereLight(0xbcd3ee, 0x8d8577, 1.5)); scene.background = new THREE.Color(0xa9bccb); scene.fog = new THREE.Fog(0xa9bccb, 600, 14000); }
   turned();
-  let last = performance.now(), landed = false, frames = 0, look = { x: ctx.ride.x, z: ctx.ride.z }; const times: number[] = [], more = (dt: number) => { if (!api.freeze) end.step(dt);   for (const f of live) f.step?.(dt, ctx); };
+  let landed = false, frames = 0, look = { x: ctx.ride.x, z: ctx.ride.z }; const times: number[] = [], more = (dt: number) => { if (!api.freeze) end.step(dt);   for (const f of live) f.step?.(dt, ctx); };
   const api = { ctx, features, THREE, ready: false, times, step: (n = 1) => { for (let k = 0; k < n; k++) { ctx.ride.step(1 / 120); more(1 / 120); } }, freeze: false, error: 0,
      
     view(to: Record<string, string>) { for (const k of ['ll', 'at', 'eye', 'tilt', 'hour', 'weather']) if (to[k] === undefined) params.delete(k); else params.set(k, to[k]); api.ready = warm.settled = landed = false; state.curtain = true; governor.pause(1e9); place(); look = { x: ctx.ride.x, z: ctx.ride.z }; ctx.world.update(look.x, look.z, ctx.cameraman ? Math.max(0, Number(to.eye) - 40) : 0);   if (to.hour) ctx.emit('daytime', { hour: Number(to.hour), now: true }); if (to.weather) ctx.emit('weather', { kind: to.weather, now: true }); } }; (window as any).scoot = api;
    
   let tapped = false, takes = 0; for (const e of ['pointerdown', 'pointerup', 'click', 'keydown']) addEventListener(e, k => { if (!(k as KeyboardEvent).repeat && takes > 20) tapped = true; }, { capture: true, passive: true });
-  const frame = () => {
-    if (tapped) { tapped = false; return; } const now = performance.now(), dt = Math.min((now - last) / 1000, .1); last = now; times.push(now); if (times.length > 240) times.shift(); const go = !ctx.paused && !api.freeze; if (go) { ctx.time += dt * ((ctx as any).tempo ?? 1); ctx.u.time.value = ctx.time; }
+  /** The time of the picture itself, not the moment our code got its turn: the camera then moves by even steps. */ let shown = 0;
+  const frame = (at?: number) => {
+    if (tapped) { tapped = false; return; } const now = performance.now(), pic = typeof at === 'number' ? at : now, dt = Math.min(Math.max(0, shown ? pic - shown : 0) / 1000, .1); shown = pic; times.push(now); if (times.length > 240) times.shift(); const go = !ctx.paused && !api.freeze; if (go) { ctx.time += dt * ((ctx as any).tempo ?? 1); ctx.u.time.value = ctx.time; }
     past?.frame(dt); if (landed && go && !ctx.cameraman) ctx.ride.advance(dt, more); if (ctx.cameraman) ctx.cameraman(dt, ctx); else eyes.frame(dt, ctx); ctx.u.eye.value.copy(camera.position);
     if (ctx.cameraman) { look.x = camera.position.x; look.z = camera.position.z; } else { const f = ctx.ride.forward, v = ctx.ride.speed; look.x = ctx.ride.x + f.x * v * 5; look.z = ctx.ride.z + f.z * v * 5; }
-    if (fly && !ctx.world.open && state.flyable && (ctx as any).sent()) ctx.world.open = true;   if (frames % 20 === 0) fit(); if ((frames++ % 6 === 0 || veil) && !api.freeze) ctx.world.update(look.x, look.z, ctx.cameraman ? Math.max(0, camera.position.y - ctx.world.height(look.x, look.z) - 40) : 0); ctx.world.settle(state.curtain || veil ? 30 : state.hurry || state.titled ? 8 : 2);
+    if (fly && !ctx.world.open && state.flyable && (ctx as any).sent()) ctx.world.open = true;   if (frames % 20 === 0) fit(); if ((frames++ % 6 === 0 || veil) && !api.freeze) ctx.world.update(look.x, look.z, ctx.cameraman ? Math.max(0, camera.position.y - ctx.world.height(look.x, look.z) - 40) : 0); ctx.world.settle(state.curtain || veil ? 30 : state.titled ? 8 : state.hurry ? 4 : 2);
     if (!landed && ctx.world.settled(ctx.ride.x, ctx.ride.z, 120)) { landed = true; ctx.ride.put(ctx.ride.x, ctx.ride.z, ctx.ride.yaw); }
     const own = dt * ((ctx as any).tempo ?? 1);   for (const f of live) try { f.frame?.(own, ctx); } catch (e) { if (api.error++ < 20) console.error(`feature ${f.name}: frame`, e); }
     scene.updateMatrixWorld();  
     const v = veiled(); if (v !== veil) { veil = v; governor.burn = v ? .4 : 1; } if (!v && ctx.world.open) lift();
-    governor.frame(now, api.ready && go); if (state.curtain) warm.begin(12, 4e7); else warm.begin(1, veil ? 6e7 : state.titled && !lean.on ? 2e7 : state.hurry ? 2.4e7 : state.titled ? 8e6 : 1.5e6, performance.now() - now); ctx.render(); warm.end(); takes += (performance.now() - now - takes) * .2;
+    governor.frame(now, api.ready && go); if (state.curtain) warm.begin(12, 4e7); else warm.begin(1, veil ? 6e7 : state.titled && !lean.on ? 2e7 : state.hurry ? 4e6 : state.titled ? 8e6 : 1.5e6, performance.now() - now); ctx.render(); warm.end(); takes += (performance.now() - now - takes) * .2;
     if (!api.ready && landed && all && ctx.world.settled(look.x, look.z, 300) && !ctx.world.busy && warm.idle && !warm.left) { api.ready = warm.settled = true; if (!fly) state.curtain = false; console.log(`ready after ${((performance.now() - t0) / 1000).toFixed(1)} s`); ctx.emit('ready'); }
   };
   renderer.setAnimationLoop(frame); await rest;
