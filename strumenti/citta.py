@@ -103,23 +103,39 @@ for i,(t,p,n) in WAY.items():
     if h and len(p)>1 and not t.get('area')=='yes' and h not in('corridor','steps') and not t.get('footway') in('crossing',) and t.get('tunnel')!='building_passage' and t.get('covered') in(None,'no'):
         SEDI.append(LineString(p));SV.append((i,t,h))
 ALS=STRtree(SEDI)
+TAB=json.load(open(QUI+'/larghezze.json'))
+LIBERI={}
 def larghezze():
-    r=[]
-    for g,(i,t,h) in zip(SEDI,SV):
+    """larghezza della carreggiata; in LIBERI la distanza dalle case ai due lati (sinistra, destra di chi percorre la via)"""
+    marc=[LineString(p) for t,p,n in WAY.values() if t.get('footway')=='sidewalk' and len(p)>1 and t.get('covered') in(None,'no')];alm=STRtree(marc);r=[]
+    for k,(g,(i,t,h)) in enumerate(zip(SEDI,SV)):
         w=largo(t,h)
         if h in MOTORE or h in('pedestrian','cycleway'):
-            d=[];
-            for f in np.linspace(.08,.92,max(3,int(g.length/8))):
+            d=[];m=[[],[]];fs=np.linspace(.08,.92,max(3,int(g.length/8)))
+            for f in fs:
                 p=g.interpolate(f,normalized=True);q=g.interpolate(min(1,f+.01),normalized=True);l=math.hypot(q.x-p.x,q.y-p.y)or 1;nx,nz=-(q.y-p.y)/l,(q.x-p.x)/l
                 tot=[]
-                for s in(1,-1):
-                    ray=LineString([(p.x,p.y),(p.x+nx*s*12,p.y+nz*s*12)]);v=[ray.intersection(PIENI[k]) for k in ALB.query(ray)];v=[x.distance(p) for x in v if not x.is_empty];tot.append(min(v,default=12))
+                for lato,s in enumerate((-1,1)):
+                    ray=LineString([(p.x,p.y),(p.x+nx*s*12,p.y+nz*s*12)]);v=[ray.intersection(PIENI[k]) for k in ALB.query(ray)];v=[x.distance(p) for x in v if not x.is_empty];c=min(v,default=12);tot.append(c)
+                    v=[ray.intersection(marc[k]) for k in alm.query(ray)];v=[x.distance(p) for x in v if not x.is_empty];v=[x for x in v if 2.6<x<c]
+                    if v: m[lato].append(min(v))
                 d.append(tot)
-            lib=np.percentile([2*min(a) for a in d],30)
-            if h=='pedestrian': w=min(max(w,lib),9)
-            elif lib<w+2.2: w=max(2.6,min(w,lib-(1.8 if lib>5.4 else .9)))
+            d=np.array(d);sx,dx=np.percentile(d[:,0],30),np.percentile(d[:,1],30);lib=float(np.percentile(d.sum(1),30));LIBERI[k]=(float(sx),float(dx))
+            if h=='pedestrian': w=min(max(w,2*min(sx,dx)),9)
+            else:
+                misurata=TAB['id'].get(str(i)) or (TAB['vie'].get(t.get('name')) if h!='service' else None) or ('width' in t and w)
+                if misurata: w=float(misurata)
+                elif h not in('service','cycleway'):
+                    # marciapiedi disegnati a parte dai due lati: la carreggiata sta in mezzo; senza, nelle vie larghe c'è posto per la sosta
+                    if min(len(x) for x in m)>.5*len(fs): w=max(w,min(11.,float(np.median(m[0])+np.median(m[1]))-2.4))
+                    elif lib>=15: w=max(w,7. if t.get('oneway')=='yes' else 7.4)
+                    elif lib>=11: w=max(w,6.)
+                if lib<w+2.2: w=max(2.6,min(w,lib-(1.8 if lib>5.4 else .9)))
         r.append(round(float(w),2))
     return r
+def mezze(k,w):
+    """mezza carreggiata a sinistra e a destra dell'asse: dove una casa è più vicina il cordolo si stringe da quel lato"""
+    sx,dx=LIBERI.get(k,(12,12));f=lambda c:max(1.2,min(w/2,c-(.9 if c+w/2>4 else .45)));return f(sx),f(dx)
 
 TRAM=[LineString(p) for t,p,n in WAY.values() if t.get('railway')=='tram' and t.get('name') and len(p)>1]
 FERMATE=[(t.get('name'),p) for t,p in NTAG.values() if t.get('railway')=='tram_stop' and t.get('public_transport')=='stop_position']
@@ -182,36 +198,44 @@ def main():
     vp=unary_union([SEDI[k].buffer(LAR[k]/2+1.2,cap_style='flat') for k,(i,t,h) in enumerate(SV) if t.get('bridge') in('yes','viaduct') or h in('secondary','tertiary','residential')])
     fuori=unary_union([g for g in shapely.get_parts(sottrai(acqua.difference(can),vp)) if g.area>45 or g.distance(vp)>3]);buco=unary_union([sottrai(can,ponti),fuori])
     def areali(f): return unary_union([g for g in(poly(p) for t,p,n in WAY.values() if n and n[0]==n[-1] and f(t)) if g is not None])
+    # Piazza delle Erbe: OpenStreetMap ha solo le vie attorno, non l'area
+    piazze_=[Polygon([(-107,-957),(-107,-930),(-36,-911),(-6,-903),(0,-929),(6,-938),(-12,-955),(-25,-975)]).difference(TUTTI)]
     prato=poly(WAY[37719894][1]);parch=areali(lambda t:t.get('amenity')=='parking' and t.get('parking') not in('underground','multi-storey'))
     verde=areali(lambda t:t.get('landuse') in('grass','forest','flowerbed','village_green','meadow') or t.get('leisure') in('garden','park','dog_park') and t.get('name')!='Isola Memmia');campo=areali(lambda t:t.get('leisure')=='pitch')
-    piazze=areali(lambda t:t.get('highway') in('pedestrian','footway') and t.get('area')=='yes' or t.get('place')=='square' and t.get('name')!='Prato della Valle')
-    strada=[];marcia=[];sent=[]
+    piazze=areali(lambda t:t.get('highway') in('pedestrian','footway') and t.get('area')=='yes' or t.get('place')=='square' and t.get('name')!='Prato della Valle');piazze=unary_union([piazze]+piazze_)
+    strada=[];marcia=[];sent=[];muri=unary_union([g for i,t,g in ED if t['building']!='roof']);VICINE,VICINISSIME=muri.buffer(.9,join_style='mitre'),muri.buffer(.4,join_style='mitre')
     for g,w,(i,t,h) in zip(SEDI,LAR,SV):
         if t.get('footway')=='sidewalk': marcia.append(g.buffer(1.1)); continue
-        if h in MOTORE: strada.append(g.buffer(w/2)); (marcia.append(g.buffer(w/2+2.2)) if h!='service' else 0)
+        if h in MOTORE: strada.append(g.buffer(w/2).difference(VICINE if w>4.4 else VICINISSIME)); (marcia.append(g.buffer(w/2+2.2)) if h!='service' else 0)
         elif h in('pedestrian','cycleway'): marcia.append(g.buffer(max(w,3)/2+.6))
         else: sent.append((g,w,t))
     for i,t,l in COP: marcia.append(l.buffer(2.6))
     parchi=verde.buffer(.5)
     ghiaia=[];pav=[]
     for g,w,t in sent: (ghiaia if (t.get('surface') in('fine_gravel','compacted','gravel','ground') or g.within(verde.buffer(4)) and t.get('surface') not in('asphalt','paving_stones','sett')) else pav).append(g.buffer(w/2))
-    strada=unary_union(strada+[prato.difference(isola.buffer(12)),parch]).difference(unary_union([isola,buco]))
+    # la piazza del Prato: area OpenStreetMap, con i due ritagli a est che nella foto aerea sono piazza
+    prato=unary_union([prato,unary_union([Polygon([(184,92),(175,96),(155,41),(164,37)]),Polygon([(90,-112),(96,-117),(106,-113),(114,-100),(123,-73)])]).difference(unary_union(strada))]);prato=max(shapely.get_parts(prato.buffer(1).buffer(-1)),key=lambda q:q.area)
+    strada=unary_union(strada+[parch]).difference(unary_union([isola,buco,prato]))
     # l'anello attorno al canale: erba, vialetti e statue, poi l'asfalto della piazza
     anello=can.union(isola).buffer(0);orlo=unary_union([poly(WAY[i][1]) for i in(781361999,781362000,781362001,781362002)])
     marcia=unary_union(marcia+pav+[piazze]);largo_=unary_union([marcia,strada,TUTTI]);chiuso=largo_.buffer(2.4,join_style='mitre').buffer(-2.4,join_style='mitre');marcia=unary_union([marcia,chiuso.difference(strada).difference(TUTTI)])
-    giro=prato.buffer(32).difference(TUTTI.buffer(.02));giro=unary_union([g for g in shapely.get_parts(giro) if g.intersects(prato)]).intersection(prato.buffer(32)).buffer(-1.2).buffer(1.25).difference(prato.buffer(-1)).difference(strada).difference(TUTTI).difference(verde);marcia=unary_union([marcia,giro])
-    setti=poly(WAY[189026648][1]);strada=sottrai(strada,unary_union([setti,orlo.buffer(.01),piazze]))
+    setti=poly(WAY[189026648][1]);giro=prato.buffer(32).difference(TUTTI.buffer(.02));giro=unary_union([g for g in shapely.get_parts(giro) if g.intersects(prato)]).intersection(prato.buffer(32)).buffer(-1.2).buffer(1.25).difference(prato.buffer(-1)).difference(strada).difference(TUTTI).difference(verde);marcia=unary_union([marcia,giro])
+    strada=sottrai(strada,unary_union([setti,orlo.buffer(.01),piazze]))
     # Prato: fra la strada ad anello e la piazza è tutto asfalto, niente strisce di marciapiede; il tram corre sulla strada
     libero_=unary_union([TUTTI.buffer(1.6),setti,orlo,piazze,buco,verde]);zona=prato.buffer(24);bin_=unary_union([l.buffer(1.55,cap_style='flat') for l in TRAM]).difference(TUTTI.buffer(.3))
-    q=unary_union([strada.intersection(zona),bin_.intersection(zona)]);q=q.buffer(5.6,join_style='mitre').buffer(-5.6,join_style='mitre').difference(libero_).difference(strada);q=unary_union([g for g in shapely.get_parts(q.buffer(-.02).buffer(.04)) if g.distance(prato)<.4 or g.intersects(bin_) or g.distance(unary_union(TRAM))<7 and g.distance(TUTTI)>4]);strada=unary_union([strada,q,bin_.difference(unary_union([buco,orlo,isola]))])
+    q=unary_union([strada.intersection(zona),bin_.intersection(zona)]);q=q.buffer(5.6,join_style='mitre').buffer(-5.6,join_style='mitre').difference(libero_).difference(strada);q=unary_union([g for g in shapely.get_parts(q.buffer(-.02).buffer(.04)) if g.distance(prato)<.4 or g.intersects(bin_) or g.distance(unary_union(TRAM))<7 and g.distance(TUTTI)>4]);strada=unary_union([strada,q,bin_.difference(unary_union([buco,orlo,isola]))]).difference(prato)
+    # la piazza (area OpenStreetMap) è un piano rialzato d'asfalto chiaro: la carreggiata le gira intorno e arriva fino al suo cordolo
+    a=unary_union([strada.intersection(zona),prato]).buffer(3.2,join_style='mitre').buffer(-3.2,join_style='mitre').difference(prato).difference(libero_);strada=unary_union([strada,a])
     # raccordi: angoli dei marciapiedi arrotondati, niente schegge
-    strada=unary_union([strada,strada.buffer(2.2).buffer(-2.2).difference(unary_union([TUTTI.buffer(1.2),buco,orlo,isola,piazze,setti,verde]))])
+    strada=unary_union([strada,strada.buffer(2.2).buffer(-2.2).difference(unary_union([TUTTI.buffer(1.2),buco,orlo,isola,piazze,setti,verde,prato]))])
     strada=pol(strada);marcia=pol(marcia);centro=box(-420,-900,480,330)
     sl=unary_union([strada,marcia,TUTTI]).buffer(0);sl=sl.buffer(5,join_style='mitre').buffer(-5,join_style='mitre').difference(unary_union([strada,marcia,TUTTI,buco,verde,isola,orlo]));marcia=pol(unary_union([marcia]+[g for g in shapely.get_parts(sl) if g.geom_type=='Polygon' and g.intersects(centro) and g.distance(strada)<4.5]))
     BAN=banchine();strada=strada.difference(unary_union(BAN));strada=strada.buffer(-.5,join_style='mitre').buffer(.5,join_style='mitre')
     marcia=unary_union([marcia,setti]+BAN).difference(strada);sottile=marcia.difference(marcia.buffer(-.5).buffer(.52));sottile=unary_union([g for g in shapely.get_parts(sottile) if g.area>.3 and g.distance(strada)<.02 and g.buffer(.02).intersection(strada).area>.012*math.sqrt(g.area)])
-    strada=unary_union([strada,sottile.difference(unary_union([buco,orlo,isola]))]).buffer(.05,join_style='mitre').buffer(-.05,join_style='mitre').simplify(.03)
+    strada=unary_union([strada,sottile.difference(unary_union([buco,orlo,isola,prato]))]).buffer(.05,join_style='mitre').buffer(-.05,join_style='mitre').simplify(.03)
     strada=unary_union([strada]+[Polygon(r) for g in shapely.get_parts(strada) if g.geom_type=='Polygon' for r in g.interiors if Polygon(r).area<11 and not any(b.intersects(Polygon(r)) for b in BAN+[TUTTI,buco])])
+    # avanzi fra la piazza e la carreggiata: sono piazza, non marciapiede
+    av=pol(marcia.intersection(prato.buffer(14)).difference(unary_union([strada,TUTTI.buffer(5),setti,verde,anello.buffer(7)]+BAN)));av=[g for g in shapely.get_parts(av.buffer(-.4).buffer(.41)) if g.distance(prato)<.5 and g.area<500];prato=pol(unary_union([prato]+av).buffer(.3,join_style='mitre').buffer(-.3,join_style='mitre')).difference(strada)
     ghiaia=unary_union(ghiaia);bordo=anello.buffer(7.5).difference(anello)
     # classi disgiunte
     fine=[];preso=buco
@@ -223,7 +247,7 @@ def main():
     metti(PATH,unary_union([ghiaia.intersection(isola),ponti]));metti(GRASS,unary_union([orlo,isola]).intersection(unary_union([orlo,verde])))
     c0=Point(40.4,8.3);assi=unary_union([LineString([(b['cx'],b['cz']),(40.4,8.3)]).buffer(4.6) for b in SS['bridgeMeta']])
     metti(PATH,unary_union([assi,c0.buffer(17),isola.difference(isola.buffer(-3.2))]).intersection(isola));metti(GRASS,isola)
-    metti(WALK,anello.buffer(6).difference(anello));metti(ROAD,strada);metti(WALK,marcia.difference(verde.difference(piazze).buffer(-1.5)) if False else marcia);metti(PATH,ghiaia)
+    metti(WALK,anello.buffer(6).difference(anello));metti(PLAZA,prato);metti(ROAD,strada);metti(WALK,marcia.difference(verde.difference(piazze).buffer(-1.5)) if False else marcia);metti(PATH,ghiaia)
     metti(PITCH,campo);metti(GRASS,verde);metti(YARD,AREA)
     ROADG=next(g for c,g in fine if c==ROAD)
     print('classi',[(c,round(g.area)) for c,g in fine])
@@ -484,8 +508,9 @@ def main():
     def loc(v,o): return np.clip(np.round((np.asarray(v,float).reshape(-1,2)-o)*50),-32767,32767).astype(np.int16).ravel()
     duro=unary_union([TUTTI.buffer(9),strada.buffer(5)]);shapely.prepare(duro);shapely.prepare(isola)
     def variante(i,j):
-        X,Z=np.meshgrid(np.arange(64)*4+2+i*T,np.arange(64)*4+2+j*T);v=np.where(shapely.contains_xy(duro,X.ravel(),Z.ravel()),128,0);c=clas(X.ravel(),Z.ravel());v[c==PATH]=1;v[(c==GRASS)|(c==WOOD)]=0;return v.astype(np.uint8)
+        X,Z=np.meshgrid(np.arange(64)*4+2+i*T,np.arange(64)*4+2+j*T);v=np.where(shapely.contains_xy(duro,X.ravel(),Z.ravel()),128,0);c=clas(X.ravel(),Z.ravel());v[c==PATH]=1;v[(c==GRASS)|(c==WOOD)]=0;v[shapely.contains_xy(PZ,X.ravel(),Z.ravel())]=7;return v.astype(np.uint8)  # 7: PLAZA d'asfalto vecchio (shader.ts)
     PG=unary_union([g for c,g in fine if c==PATH]).buffer(2.5);GG=unary_union([g for c,g in fine if c in(GRASS,WOOD)]).buffer(.5)
+    PZ=prato.buffer(3)
     def clas(x,z): p=shapely.contains_xy(PG,x,z);g=shapely.contains_xy(GG,x,z);return np.where(p,PATH,np.where(g,GRASS,YARD))
     contorno=[]
     for g in shapely.get_parts(ROADG):
@@ -565,9 +590,9 @@ def grafo(LAR,buco):
         for q in(p[0],p[-1]): gr.setdefault(nodo(q),[]).append(k)
     inv=sorted(N,key=N.get);R={x:[] for x in('e_ab','e_name','e_cls','e_flag','e_give','e_park','e_lanes','e_wl','e_wr','e_sw','e_sa','e_sb','e_y','e_n','e_pts')}
     for k,p in E_:
-        i,t,h=SV[k];nm=t.get('name','');nomi.append(nm) if nm not in nomi else 0;c=h if h in CL else 'path';w=max(10,int(LAR[k]*5))
+        i,t,h=SV[k];nm=t.get('name','');nomi.append(nm) if nm not in nomi else 0;c=h if h in CL else 'path';w=[max(10,int(m*10)) for m in mezze(k,LAR[k])]
         R['e_ab']+=[N[p[0]],N[p[-1]]];R['e_name'].append(nomi.index(nm));R['e_cls'].append(CL.index(c));R['e_flag'].append((1 if t.get('oneway')=='yes' else 0)|(2 if t.get('bridge') else 0)|(8 if h=='cycleway' else 0));R['e_give'].append(0);R['e_park'].append(0)
-        R['e_lanes'].append(int(t['lanes']) if t.get('lanes','').isdigit() else 1 if t.get('oneway')=='yes' else 2);R['e_wl'].append(w);R['e_wr'].append(w);R['e_sw'].append(18 if h in MOTORE and h!='service' else 0)
+        R['e_lanes'].append(int(t['lanes']) if t.get('lanes','').isdigit() else 1 if t.get('oneway')=='yes' else 2);R['e_wl'].append(w[0]);R['e_wr'].append(w[1]);R['e_sw'].append(18 if h in MOTORE and h!='service' else 0)
         for a,q in(('e_sa',p[0]),('e_sb',p[-1])): v=[LAR[o]*5+8 for o in gr[N[q]] if o!=k and SV[o][2] in MOTORE];R[a].append(int(max(v)) if len(gr[N[q]])>2 and v else 0)
         R['e_y']+=[int(SUOLO*100)]*2;R['e_n'].append(len(p))
         for q in p: x,z=NODE[q];R['e_pts']+=[round(x*10),round(z*10)]

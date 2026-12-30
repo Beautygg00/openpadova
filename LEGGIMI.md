@@ -46,8 +46,11 @@ I dati di OpenStreetMap sono in `strumenti/dati`. Servono Python 3 con `numpy`, 
 python3 strumenti/prato.py       # canale, ponti e statue del Prato
 python3 strumenti/citta.py       # strade, edifici, alberi e arredi
 python3 strumenti/mappa_ui.py    # mappa del gioco
+python3 strumenti/verifica_vie.py # controlla corsie, marciapiedi e vie interrotte
 python3 strumenti/suoni_ui.py    # campane, bar e negozi che si sentono
 ```
+
+Le larghezze delle carreggiate misurate a mano sono in `strumenti/larghezze.json`, per nome della via o per numero OpenStreetMap; le altre si ricavano dai marciapiedi e dalle case. `strumenti/bordo.py` riscarica le vie e le case ai bordi della zona (serve anche `pyarrow`).
 
 I testi dei luoghi sono in `public/journey/places.json`, il volo iniziale in `places/padova/flight.ts`.
 
@@ -55,7 +58,7 @@ I testi dei luoghi sono in `public/journey/places.json`, il volo iniziale in `pl
 
 - Basato su [Open Glasgow](https://github.com/thedigidon/open-glasgow): codice MIT, modelli CC BY 4.0.
 - Open Glasgow nasce da [Ride Around SF](https://github.com/asadbekdev/ride-around-sf) di Asadbek Noyibjonov, licenza MIT.
-- Mappa e dati della città: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), licenza ODbL.
+- Mappa e dati della città: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), licenza ODbL. Vie e case ai bordi: OpenStreetMap tramite [Overture Maps](https://overturemaps.org).
 - Altezze, colori e portici: OpenStreetMap e appunti di SS80 Racing.
 
 L'elenco completo è in `public/credits.html`, le licenze in `NOTICES.txt` e `LICENSE-ride-around-sf`.
