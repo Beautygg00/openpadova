@@ -1,6 +1,6 @@
 export const SHOPPING: ['smart' | 'centre' | 'east', number, number, number, number][] = [['centre', 45.3995, 45.4100, 11.8720, 11.8810]];
 export const DISTRICTS: [string, number, number, number][] = [['Prato della Valle', 40, 8, 210], ['Santa Giustina', 330, 190, 170], ['Santo', 390, -330, 190], ['Orto Botanico', 370, -30, 130], ['San Daniele', -60, -380, 200], ['Centro storico', 0, -1050, 420], ['Pontecorvo', 700, -250, 260]];
 export const GATES: { street: string; box: [number, number, number, number]; from: number; to: number; may: string[] }[] = [];
-export const DENSE: Record<string, number> = { 'Prato della Valle': 1.1, 'Santo': 1.2, 'Santa Giustina': .7, 'Centro storico': 1.3, 'San Daniele': 1, 'Riviera': .8, 'Orto Botanico': .4, 'Pontecorvo': .6 };
+export const DENSE: Record<string, number> = { 'Prato della Valle': .42, 'Santo': .42, 'Santa Giustina': .28, 'Centro storico': .5, 'San Daniele': .32, 'Riviera': .28, 'Orto Botanico': .18, 'Pontecorvo': .22 };
 export const BUSY: Record<string, number> = { 'Prato della Valle': 2.2, 'Via Umberto I': 2.4, 'Via Roma': 3, 'Piazza del Santo': 2.6, 'Via Beato Luca Belludi': 2, 'Via del Santo': 1.8, 'Via San Francesco': 1.8, 'Corso Vittorio Emanuele II': 1.3, 'Riviera Tito Livio': 1.6 };
 export const CYCLING: Record<string, number> = { 'Prato della Valle': 1, 'Via Umberto I': 1, 'Via Beato Luca Belludi': .9, 'Via Roma': .7, 'Via del Santo': .9, 'Via San Francesco': .8, 'Corso Vittorio Emanuele II': .8, 'Via Alberto Cavalletto': .6, 'Via Giosuè Carducci': .5, 'Riviera Tito Livio': .7 };

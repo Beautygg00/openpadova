@@ -18,7 +18,7 @@ export const TIERS: Record<Quality, Tier> = {
     shade: { size: 2048, half: [11, 42, 145, 430], ahead: [.62, .6, .5, .1], each: [1, 2, 6, 24], taps: 9 }, fog: 7, ao: true, bloom: true, parked: 240  , far: 1, hills: [5, 1], marks: 1, twice: true, peopleShade: 60, piers: 1e9, plain: false, speck: 0, masts: 1e9 },
   mid: { sharp: .77, least: .58, pixels: .75e6, radius: { near: 260, mid: 900 }, houses: 85, trees: { near: 15, nearBand: 4, light: 40, lightBand: 8, shadow: 26 }, under: true, cars: [15, 48, 170, 600], carShade: 70, traffic: 50, people: 90, near: 8, middling: 28, things: .8, shops: 50,
     shade: { size: 1536, half: [15, 75, 330], ahead: [.62, .55, .1], each: [1, 3, 14], taps: 4 }, fog: 6, ao: false, bloom: true, parked: 280, far: .6, hills: [5, 2], marks: .7, twice: true, peopleShade: 40, piers: 2600, plain: false, speck: 0, masts: 1e9 },
-  low: { sharp: .62, least: .45, pixels: .5e6, radius: { near: 60, mid: 600 }, houses: 42, trees: { near: 9, nearBand: 3, light: 21, lightBand: 5, shadow: 12 }, under: false, cars: [13, 42, 120, 380], carShade: 40, traffic: 36, people: 60, near: 5, middling: 20, things: .55, shops: 0,
+  low: { sharp: .62, least: .45, pixels: .5e6, radius: { near: 60, mid: 600 }, houses: 42, trees: { near: 9, nearBand: 3, light: 21, lightBand: 5, shadow: 12 }, under: false, cars: [24, 70, 180, 480], carShade: 40, traffic: 36, people: 60, near: 5, middling: 20, things: .55, shops: 0,
     shade: { size: 1024, half: [20, 150], ahead: [.6, .3], each: [1, 10], taps: 4 }, fog: 4, ao: false, bloom: false, parked: 130, far: .3, hills: [4, 2], marks: .4, twice: false, peopleShade: 18, piers: 1300, plain: true, speck: 5, masts: 1000 }
 };
  
