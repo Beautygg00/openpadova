@@ -90,7 +90,7 @@ export class Crowd {
     const c = w.kind(x, z);
     if (c === GRASS || c === PATH || c === PLAZA) {  
       if (c === PLAZA && rnd() < .8) { const o = g.nearest(x, z, 16, PEDS); if (o) { this.street(o.edge, o.s, all, near); return; } }
-      const wt = c === PLAZA ? .3 : c === PATH ? .6 : .03; if (rnd() > wt || near(x, z) || !this.clearOf(x, z, 1.1)) return; if (!w.clear(x, z, .5)) return; const q = rnd(); if (q < .12) return this.group(x, z, all); if (q < .15) return this.alone(x, z, rnd() * 2 * PI, all, 15 + rnd() * 40);
+      const wt = c === PLAZA ? .06 : c === PATH ? .6 : .03; if (rnd() > wt || near(x, z) || !this.clearOf(x, z, 1.1)) return; if (!w.clear(x, z, .5)) return; const q = rnd(); if (q < .12) return this.group(x, z, all); if (q < .15) return this.alone(x, z, rnd() * 2 * PI, all, 15 + rnd() * 40);
       const p = this.free(); if (!p) return; const two = this.family(); this.make(p, !two && c === PATH && rnd() < .16, false, x, z, two); p.mode = ROAMS; p.hx = x; p.hz = z; this.play(p, p.gait); p.v = p.pace; this.start(p, x, z, rnd() * 2 * PI, all ? this.show : 0); if (two) this.child(p, x, z, all); return;
     }
     const l = g.around(x, z); if (!l.length) return; const e = g.edges[l[rnd() * l.length | 0]]; let wt = (BUSY[e.name] ?? (e.cls === 'residential' ? .5 : e.cls === 'secondary' || e.cls === 'tertiary' ? 1 : .75)) / 3; if (rnd() > wt) return; this.street(e, e.sa + 1 + rnd() * (e.len - e.sa - e.sb - 2), all, near);
