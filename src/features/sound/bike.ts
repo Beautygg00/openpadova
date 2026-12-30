@@ -32,8 +32,8 @@ export class Bike {
     this.rattle.to(clamp(shake * s * s * .6, 0, .32) + (rides ? n.bump * .25 : 0), t);
     this.squeal.to(n.squeal * clamp(v / .7) * .09, t); this.rub.to(rides ? n.brake * (.05 + .05 * n.wet) * clamp(v / 4) : 0, t);
     if (Math.abs(this.gust - this.aim) < .04) this.aim = rnd(); this.gust += (this.aim - this.gust) * Math.min(1, n.dt * .8);
-    const day = (1.2 + 2.4 * this.gust) * (.4 + .9 * n.open) * (1 - .7 * n.under), w = v + day; this.air += (w - this.air) * Math.min(1, n.dt * 5);
-    const q = this.air * this.air, level = 0.003 * q / (1 + q * .0026), cut = 190 + this.air * 62 + q * 1.3;
+    const day = (.5 + .9 * this.gust) * (.4 + .5 * n.open) * (1 - .7 * n.under), w = v + day; this.air += (w - this.air) * Math.min(1, n.dt * 5);
+    const q = this.air * this.air, level = 0.002 * q / (1 + q * .0026), cut = 190 + this.air * 62 + q * 1.3;
     for (let k = 0; k < 2; k++) { const side = 1 + (k ? .14 : -.14) * Math.sin(t * .7); this.wind[k].to(level * side, t); this.cut[k].to(cut * side, t); }
   }
 }

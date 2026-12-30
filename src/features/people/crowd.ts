@@ -15,7 +15,9 @@ export interface Signals { walk?(node: number, edge: number, time: number, graph
 const NUDGE = [.7, 1.4, 2.1, 2.8, 3.6, 4.4, -.7, -1.4];
  
 const DENSE: Record<string, number> = quarters.DENSE;
-  const QUIET = .17;
+  const QUIET = .1;
+  /** How much of its BUSY figure a street brings to the density around the rider. */
+  const LIVELY = .2;
  
 const BUSY: Record<string, number> = quarters.BUSY;
  
@@ -79,7 +81,7 @@ export class Crowd {
     if (tour && rnd() < .78) a = atan2(this.fwdX, this.fwdZ) + (rnd() - .5) * 1.45;
     else if (!all && v > 2.5 && rnd() < .85) a = atan2(this.vx, this.vz) + (rnd() - .5) * 2.1; const d = all ? 3 + rnd() ** .8 * (FULL - 3) : tour ? FULL + rnd() * (FAR - FULL - 7) : v > 2.5 ? 76 + rnd() * 52 : 20 + rnd() * 100, x = cx + sin(a) * d, z = cz + cos(a) * d;
     const near = (x1: number, z1: number) => { const e = hypot(x1 - this.eyeX, z1 - this.eyeZ); return e > FAR - 6 || !all && e < FULL && this.visible(x1, z1, e) || e < 2.4; };
-    const own = this.own; if (!tour && own && kind > .13 && rnd() < .03 + .57 * min(1, this.density) ** 2) {
+    const own = this.own; if (!tour && own && kind > .13 && rnd() < .03 + .57 * min(1, this.density * 2) ** 2) {
       const way = !all && v > 2.5 && rnd() < .9 ? sign(this.vx * this.ownX + this.vz * this.ownZ) || 1 : rnd() < .5 ? 1 : -1, t = way * (all ? 3 + rnd() ** 1.2 * (FULL - 3) : d), x1 = cx + this.ownX * t, z1 = cz + this.ownZ * t, l = g.around(x1, z1), o = rnd() * l.length | 0;
       for (let k = 0; k < l.length; k++) { const e = g.edges[l[(k + o) % l.length]]; if (e !== own && (!own.name || e.name !== own.name)) continue; const p = e.pts, m = p.length, ex = p[m - 2] - p[0], ez = p[m - 1] - p[1], u = ((x1 - p[0]) * ex + (z1 - p[1]) * ez) / (ex * ex + ez * ez || 1); if (u < 0 || u > 1) continue; this.street(e, u * e.len, all, near); return; } return;
     }
@@ -88,7 +90,7 @@ export class Crowd {
     const c = w.kind(x, z);
     if (c === GRASS || c === PATH || c === PLAZA) {  
       if (c === PLAZA && rnd() < .8) { const o = g.nearest(x, z, 16, PEDS); if (o) { this.street(o.edge, o.s, all, near); return; } }
-      const wt = c === PLAZA ? .95 : c === PATH ? .8 : .28; if (rnd() > wt || near(x, z) || !this.clearOf(x, z, 1.1)) return; if (!w.clear(x, z, .5)) return; const q = rnd(); if (q < .46) return this.group(x, z, all); if (q < .54) return this.alone(x, z, rnd() * 2 * PI, all, 15 + rnd() * 40);
+      const wt = c === PLAZA ? .3 : c === PATH ? .6 : .03; if (rnd() > wt || near(x, z) || !this.clearOf(x, z, 1.1)) return; if (!w.clear(x, z, .5)) return; const q = rnd(); if (q < .12) return this.group(x, z, all); if (q < .15) return this.alone(x, z, rnd() * 2 * PI, all, 15 + rnd() * 40);
       const p = this.free(); if (!p) return; const two = this.family(); this.make(p, !two && c === PATH && rnd() < .16, false, x, z, two); p.mode = ROAMS; p.hx = x; p.hz = z; this.play(p, p.gait); p.v = p.pace; this.start(p, x, z, rnd() * 2 * PI, all ? this.show : 0); if (two) this.child(p, x, z, all); return;
     }
     const l = g.around(x, z); if (!l.length) return; const e = g.edges[l[rnd() * l.length | 0]]; let wt = (BUSY[e.name] ?? (e.cls === 'residential' ? .5 : e.cls === 'secondary' || e.cls === 'tertiary' ? 1 : .75)) / 3; if (rnd() > wt) return; this.street(e, e.sa + 1 + rnd() * (e.len - e.sa - e.sb - 2), all, near);
@@ -98,7 +100,7 @@ export class Crowd {
   private street(e: Edge, s: number, all: boolean, near: (x: number, z: number) => boolean) {
     const w = this.w, side = rnd() < .5 ? 1 : -1; if (e.len < e.sa + e.sb + 5 || s < e.sa + 1 || s > e.len - e.sb - 1 || w.good(e, side) !== 1) return;
     const lane = .1 + rnd() * .75, at = w.at(e, s, side, w.lane(e, side, lane, s)), x1 = at.x, z1 = at.z, dx = at.dx, dz = at.dz; const cl = w.kind(x1, z1); if (cl !== WALK && cl !== PLAZA && cl !== PATH || near(x1, z1) || !this.clearOf(x1, z1, 1)) return; if (!w.clear(x1, z1, .32)) return;
-    const q = rnd(); if (q < .085) { this.group(x1, z1, all, e, s, side); return; } if (q < .16) { this.stander(e, s, side, all); return; }
+    const q = rnd(); if (q < .05) { this.group(x1, z1, all, e, s, side); return; } if (q < .13) { this.stander(e, s, side, all); return; }
     const water = e.name === 'Clyde Walkway', p = this.free(), two = (e.walk > 2.4 || w.open_(e)) && this.family(); if (!p) return; this.make(p, !two && rnd() < (water ? .16 : .008), false, x1, z1, two); p.mode = WALKS; p.edge = e; p.side = side; p.s = s; p.dir = rnd() < .5 ? 1 : -1; p.lane = lane; if (p.pram === 0 && w.lane(e, side, 1, s) - w.lane(e, side, 0, s) < 1.1) { p.pram = -1; p.gait = 'walk'; } this.play(p, p.gait); p.v = p.pace; this.start(p, x1, z1, atan2(dx * p.dir, dz * p.dir), all ? this.show : 0); if (two) { this.child(p, x1, z1, all); return; }
      
     if (!p.jog && p.dog < 0 && p.pram < 0 && (e.walk > 3 || w.open_(e)) && rnd() < .42) { const m = this.free(); if (!m) return; this.make(m, false, false, x1, z1); m.dog = m.pram = -1; if (m.gait === 'wdog' || m.gait === 'wpram' || m.gait === 'wtext' || m.gait === 'wcall') { m.gait = 'wpocket'; m.flags &= ~(TEXT | CALL); } if (p.gait === 'wtext' || p.gait === 'wcall') { p.gait = 'walk'; p.flags &= ~(TEXT | CALL); p.name = ''; this.play(p, 'walk'); } const k = min(this.speed(p, p.gait), this.speed(m, m.gait)); p.pace = m.pace = k; m.mode = WALKS; m.edge = e; m.side = side; m.dir = p.dir; const o = .62 / w.wide(e, side); m.lane = lane > .5 ? lane - o : lane + o; const b = w.at(e, s, side, w.lane(e, side, m.lane)); if (w.bed(b.x, b.z, .2)) return; m.s = s; this.play(m, m.gait); m.v = k; this.start(m, b.x, b.z, p.yaw, all ? this.show : 0); m.mate = p; p.mate = m; m.leave = 1; }
@@ -129,7 +131,7 @@ export class Crowd {
   fill(show = true) { SKY.rain = now.rain; this.clear(); this.w.refresh(); this.vx = this.vz = this.rv = 0; this.show = show ? 1 : 0; this.middle(); this.cx = this.mx; this.cz = this.mz; for (let k = 0; k < 5200 && this.people.length < this.want; k++) this.spawn(true); }
   private show = 1; private cx = 0; private cz = 0; private mx = 0; private mz = 0;
    
-  private middle() { const R = this.ctx.ride, f = this.ctx.cameraman; this.mx = f ? this.eyeX : R.x; this.mz = f ? this.eyeZ : R.z; const hour = this.hour, h0 = Math.floor(hour) % 24, day = (TIDE[h0] + (TIDE[h0 + 1] - TIDE[h0]) * (hour - Math.floor(hour))) * (1 - .28 * now.rain); let d = DENSE[this.ctx.graph.hoodAt(this.mx, this.mz)] ?? QUIET; for (const k of [...this.ctx.graph.around(this.mx, this.mz), ...(hypot(this.mx + 1105, this.mz + 630) < 75 ? this.square() : [])]) { const n = this.ctx.graph.edges[k].name, b = BUSY[n] ?? 0; if (b > 1.2 && d < .9 * b && this.ctx.graph.nearest(this.mx, this.mz, n === 'George Square' ? 60 : 30, e => e.name === n)) d = .9 * b; } this.density = d * day; if (hypot(this.mx - this.askX, this.mz - this.askZ) > 5) { this.askX = this.mx; this.askZ = this.mz; const o = this.ctx.graph.nearest(this.mx, this.mz, 18, OPEN); this.own = o && o.edge; if (o) { this.ownX = o.dx; this.ownZ = o.dz; } } this.want = f && this.ctx.camera.position.y - this.w.height(this.mx, this.mz) > 170 ? 0 : min(this.cap, Math.round(100 * this.more * this.density)); }
+  private middle() { const R = this.ctx.ride, f = this.ctx.cameraman; this.mx = f ? this.eyeX : R.x; this.mz = f ? this.eyeZ : R.z; const hour = this.hour, h0 = Math.floor(hour) % 24, day = (TIDE[h0] + (TIDE[h0 + 1] - TIDE[h0]) * (hour - Math.floor(hour))) * (1 - .28 * now.rain); let d = DENSE[this.ctx.graph.hoodAt(this.mx, this.mz)] ?? QUIET; for (const k of [...this.ctx.graph.around(this.mx, this.mz), ...(hypot(this.mx + 1105, this.mz + 630) < 75 ? this.square() : [])]) { const n = this.ctx.graph.edges[k].name, b = BUSY[n] ?? 0; if (b > 1.2 && d < LIVELY * b && this.ctx.graph.nearest(this.mx, this.mz, n === 'George Square' ? 60 : 30, e => e.name === n)) d = LIVELY * b; } this.density = d * day; if (hypot(this.mx - this.askX, this.mz - this.askZ) > 5) { this.askX = this.mx; this.askZ = this.mz; const o = this.ctx.graph.nearest(this.mx, this.mz, 18, OPEN); this.own = o && o.edge; if (o) { this.ownX = o.dx; this.ownZ = o.dz; } } this.want = f && this.ctx.camera.position.y - this.w.height(this.mx, this.mz) > 170 ? 0 : min(this.cap, Math.round(100 * this.more * this.density)); }
   private rule() {
     SKY.rain = now.rain; this.stood.length = 0; if (this.guests) for (const g of this.guests.list) this.stood.push(g); for (const g of this.acts) this.stood.push(g); for (const p of this.people) { if (!(p.brolly === 1 && now.rain > .14)) hoods(p); this.brolly(p); }
     this.w.refresh(); if (this.w.news) { this.w.news = false; for (const p of this.people) if (p.mode === STANDS && !this.w.clear(p.x, p.z, .2)) p.gone = true; } this.middle(); const R = this.ctx.ride, cx = this.mx, cz = this.mz; if (hypot(cx - this.cx, cz - this.cz) > 45 || this.want && !this.people.length) { this.fill(false); return; } this.cx = cx; this.cz = cz; const c = this.w.kind(R.x, R.z); this.onWalk = c !== ROAD && !R.deck;

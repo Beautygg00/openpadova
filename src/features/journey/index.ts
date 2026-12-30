@@ -173,7 +173,7 @@ function grand(v0: [number, number, number]) {
   pilot(w.total + stops.length * HOLD.adds, stops.map((q, k) => q.t + k * HOLD.adds), holds);
 }
 
-function ride() { if (sent) { sent = ''; title()?.progress(1); title()?.leave(true); } title()?.fly?.(-1); unhold(); ctx.world.along(); ctx.cameraman = null; if (ctx.camera.zoom !== 1) { ctx.camera.zoom = 1; ctx.camera.updateProjectionMatrix(); } focus = null; flight = round = null; (ctx as any).hurry = false; ctx.ride.locked = false; go('ride'); hud.size(); setTimeout(tell, 500); air.land(); air.rest(() => page.scoot?.sound?.desk?.()?.mix.loud > -42);   }
+function ride() { if (sent) { sent = ''; title()?.progress(1); title()?.leave(true); } title()?.fly?.(-1); unhold(); ctx.world.along(); ctx.cameraman = null; if (ctx.camera.zoom !== 1) { ctx.camera.zoom = 1; ctx.camera.updateProjectionMatrix(); } focus = null; flight = round = null; (ctx as any).hurry = false; ctx.ride.locked = false; go('ride'); hud.size(); setTimeout(tell, 500); air.land(); air.rest();   }
 
 function cut(then?: () => void) {
   fog.classList.add('on'); unhold(); air.hold(settings.volume); const t0 = performance.now(); let clear = 0;

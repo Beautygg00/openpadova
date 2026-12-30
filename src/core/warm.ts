@@ -41,7 +41,7 @@ export class Warm {
     try { if (!j) { const b = N._createNodeBuilder(o, o.material); j = this.job = { o, key, b, g: pieces(b), tick: 0 }; } j.tick = this.tick; do if (j.g.next().done) { this.job = null; const s = N._createNodeBuilderState(j.b); if (!j.b.objectSpecific) N.nodeBuilderCache.set(key, s); s.usedTimes++; N.get(o).nodeBuilderState = s; return true; } while (this.spent + performance.now() - t < this.limit); return false; } catch { this.job = null; return true; }
   }
    
-  private get limit() { return this.veiled ? 60 : this.titled ? Math.min(45, Math.max(14, this.used)) : this.hurry ? 10 : 3; } private used = 0;
+  private get limit() { return this.veiled ? 60 : this.titled ? Math.min(45, Math.max(14, this.used)) : this.hurry ? 4 : 3; } private used = 0;
    
   get idle() { return this.pending === 0 && !this.ripe.length && !this.fresh.length && !this.now.length && !this.cur.size && !this.ups.length && !this.bits.length; }
    
@@ -76,7 +76,7 @@ export class Warm {
     for (const y of this.cur.values()) { if (this.ran.main && !(y.miss & 1)) y.main = true; if (this.ran.sun && !(y.miss & 2) || ++y.age > 60 && !this.ran.sun) y.sun = true; if (y.main && y.sun || y.age > 600) { this.young.delete(y.kind); this.due.delete(y.o); this.cur.delete(y.o); } }  
   }
    
-  private reap() { if (!this.ripe.length || !this.finish) return; const t = performance.now(), most = this.veiled ? 40 : this.titled ? 12 : this.hurry ? 6 : 2; do { const w = this.ripe.shift()!; try { this.finish(w.o, w.p); } catch (e) { console.warn('warm:', e); } for (const n of w.n) { this.pending--; this.under.delete(n); } } while (this.ripe.length && performance.now() - t < most); }
+  private reap() { if (!this.ripe.length || !this.finish) return; const t = performance.now(), most = this.veiled ? 40 : this.titled ? 12 : 2; do { const w = this.ripe.shift()!; try { this.finish(w.o, w.p); } catch (e) { console.warn('warm:', e); } for (const n of w.n) { this.pending--; this.under.delete(n); } } while (this.ripe.length && performance.now() - t < most); }
    
   private short(o: any) { if (!this.bits.length) return false; const b = this.r.backend, g = o.geometry; for (const a of [g.index, ...Object.values(g.attributes)] as any[]) if (a) { const k = a.isInterleavedBufferAttribute ? a.data : a;   if (b.has(k) && this.bits.some(q => q.buffer === b.get(k).bufferGPU)) return true; } return false; }
    
