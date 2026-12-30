@@ -1,11 +1,11 @@
 import type { Ctx, Feature } from '../../core/types'; import { hire, json } from '../../core/net'; import { settings } from '../../core/settings'; import { GRASS, PATH, PLAZA, SAND, WALK, WATER, WOOD } from '../../core/tile';
-import type { Lib } from './mix'; import { R } from './rates'; import { take } from './bytes'; import { Now, type Feel } from './now'; import { LOTS } from './city'; import { HANDS } from './feet'; import { Space, type Places } from './space'; import type { Portraits } from './portraits'; import { FILES, slice } from './cuts'; import { desk, type Desk } from './desk'; import { keep, type Ac } from './awake';
+import type { Lib } from './mix'; import { R } from './rates'; import { take } from './bytes'; import { Now, type Feel } from './now'; import { LOTS } from './city'; import { HANDS } from './feet'; import { Space, type Places } from './space'; import type { Portraits } from './portraits'; import { FILES, slice } from './cuts'; import { kept } from './kept'; import { desk, type Desk } from './desk'; import { keep, type Ac } from './awake';
 
 const lib: Lib = {}, base = new URL('sound/', document.baseURI).href, now = new Now();
 let ctx: Ctx, ac: AudioContext | null = null, d: Desk | null = null, space: Space, places: Places | null = null, portraits: Portraits | null = null, calls: Record<string, number[][]> = {}, volume = .8, silent = true, ready = false, aloud = false, worker: Worker | null = null, stop = 0, spent = 0, frames = 0, worst = 0, readying: Promise<void> | null = null;
 const making = new Set<string>(), early: any[] = [], files = new Map<string, Promise<void>>();
  
-const FIRST = ['pink', 'hiss', 'spray', 'wind', 'crunch', 'slabs', 'setts', 'planks', 'chain', 'pawl', 'rattle', 'squeal', 'lane', 'canyon', 'row', 'open', 'under'];
+const FIRST = ['pink', 'hiss', 'spray', 'wind', 'crunch', 'slabs', 'setts', 'planks', 'chain', 'pawl', 'rattle', 'squeal', 'lane', 'canyon', 'row', 'open', 'under'].filter(kept);
  
 interface Job { name: string; ok: (c: Float32Array[]) => void; no: (e: unknown) => void }
 const jobs: Job[] = []; let job: Job | null = null;
@@ -22,7 +22,7 @@ function bake(name: string): Promise<AudioBuffer> {
 function unpack(file: string) { let p = files.get(file); if (!p) { p = take(`${base}${file}.m4a`).then(a => new OfflineAudioContext(1, 1, 32000).decodeAudioData(a)).then(b => slice(lib, file, b)); p.catch(e => console.error('sound', file, e)); files.set(file, p); } return p; }
  
 function need(n: string) {
-  if (lib[n]) return true; if (making.has(n)) return false; const file = FILES[n]; if (file) { void unpack(file); return false; }
+  if (!kept(n)) return false; if (lib[n]) return true; if (making.has(n)) return false; const file = FILES[n]; if (file) { void unpack(file); return false; }
   making.add(n); bake(n).then(b => { lib[n] = b; making.delete(n); }, e => { console.error('sound', n, e); setTimeout(() => making.delete(n), 2e4); }); return false;
 }
 function load() {

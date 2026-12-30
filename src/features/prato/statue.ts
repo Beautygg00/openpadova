@@ -15,8 +15,8 @@ class Massa {
 }
 const DIST = { high: [17, 62], mid: [13, 48], low: [9, 34] } as const;
 /** Everything that stands on pedestals. `posti`: x, z, yaw, variant, name, year; `vuoti`: pedestals without figure. */
-export async function statue(posti: Dato[], vuoti: number[][], obelischi: number[][], L: ReturnType<typeof looks>, quality: 'low' | 'mid' | 'high', rest: () => Promise<void>) {
-  const pz = await carica(), group = new THREE.Group(); group.name = 'statue'; const near: THREE.BufferGeometry[][] = pz.map(() => []);
+export async function statue(pz: Pezzo[][], posti: Dato[], vuoti: number[][], obelischi: number[][], L: ReturnType<typeof looks>, quality: 'low' | 'mid' | 'high', rest: () => Promise<void>) {
+  const group = new THREE.Group(); group.name = 'statue'; const near: THREE.BufferGeometry[][] = pz.map(() => []);
   // near and middle: one geometry per figure, shared; far: all of them in one mesh whose index leaves out the near ones
   const ped = [0, 1, 2].map(l => { const f = new Fab(); piedistallo(f, 0, 0, l); return f; });
   for (let v = 0; v < pz.length; v++) { for (const l of [0, 1]) { const m = new Massa(); m.fab(ped[l]); m.statua(pz[v][l], 0, ALTO - .02, 0, 0, SC, 0); near[v].push(m.geo()); } await rest(); }

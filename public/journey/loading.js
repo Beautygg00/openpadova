@@ -3,7 +3,7 @@
 (function () {
   var T = window.journeyTitle; if (!T || !T.el) return;
   var D = document, el = T.el, base = T.base + 'loading/', calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches, MONO = "'Title Black','Helvetica Neue',Arial,sans-serif";
-  /** Half the swing of the largest bell (early.js). The first pages stay one, the later ones two; at least so many before the title. */ var BAR = 2.6, HOLD = 2 * BAR, CARD = 2000, PAGES = 3;
+  /** Half the swing of the largest bell (early.js). The first pages stay one, the later ones two; at least so many before the title. */ var BAR = 2.6, HOLD = 2 * BAR, CARD = 900, PAGES = 1;
   var css = D.createElement('style'); css.textContent =
     '#jl{position:absolute;inset:0;overflow:hidden;background:#000;color:#fff;cursor:pointer;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 0s 1.2s}#jt.pages #jl{opacity:1;visibility:visible;pointer-events:auto;transition:none}#jt:not(.pages) #jl>div:not(.art),#jt:not(.pages) #jl .cap{display:none}' +
     '#jl .fr{position:absolute}#jl img{position:absolute;display:block;max-width:none;will-change:transform}#jl .bk,#jl .nr{left:0;top:0;width:100%;height:100%}#jl .sh{position:absolute;inset:0}' +
@@ -74,7 +74,7 @@
       if (!T.can && (ready || page)) pages();
     } else {
       if (!page || due && ready) cut();
-      if (T.can && count >= PAGES && !leaving) leaving = setTimeout(function () { leaving = 0; title(); }, Math.max(0, 2600 - (performance.now() - cutAt)));
+      if (T.can && count >= PAGES && !leaving) leaving = setTimeout(function () { leaving = 0; title(); }, Math.max(0, 1200 - (performance.now() - cutAt)));
     }
   }
 
