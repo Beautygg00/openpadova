@@ -1,0 +1,33 @@
+{
+  "name": "padova-in-bici",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Padova in bici: il centro di Padova in 3D nel browser. Basato su Open Glasgow",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node tools/clear.mjs && vite --host 127.0.0.1",
+    "start": "node tools/clear.mjs && vite",
+    "check": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "houses": "node tools/blocks/same.mjs",
+    "look": "node tools/clear.mjs && node tools/look.mjs",
+    "picture": "node tools/clear.mjs && node tools/shot.mjs",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "earcut": "^3.2.5",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/earcut": "^3.0.0",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

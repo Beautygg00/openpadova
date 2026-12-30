@@ -1,0 +1,3 @@
+export interface Start { wait(part: string): void; got(part: string, error?: unknown): void;   clear(all?: boolean): void;   here(): void;   fail(error?: unknown): void; engine?: string; visit?: string; tell?: (name: string, facts: Record<string, string | number | boolean>, last?: boolean) => void }
+export const start = () => (window as any).journeyTitle as Start | undefined;
+export function part<P>(name: string, p: PromiseLike<P> | P): Promise<P> { start()?.wait(name); const t0 = performance.now(); return Promise.resolve(p).then(v => { start()?.got(name); performance.measure(`part ${name}`, { start: t0 });   return v; }, e => { start()?.got(name, e ?? 'unknown'); throw e; }); }

@@ -1,0 +1,46 @@
+{
+ "id": "padova",
+ "name": "Padova",
+ "origin": {
+  "lon": 11.876,
+  "lat": 45.3985,
+  "what": "Isola Memmia, Prato della Valle; x metri a est, z metri a sud"
+ },
+ "tiles": {
+  "i": [
+   -4,
+   6
+  ],
+  "j": [
+   -7,
+   3
+  ]
+ },
+ "sea": 1.2,
+ "centre": [
+  -1024,
+  -1792,
+  1792,
+  1024
+ ],
+ "square": {
+  "lon": 11.8765,
+  "lat": 45.3984,
+  "what": "Prato della Valle"
+ },
+ "start": {
+  "lat": 45.39985,
+  "lon": 11.87615,
+  "yaw": 170,
+  "what": "lato nord del Prato, verso Santa Giustina"
+ },
+ "sun": {
+  "lat": 45.4,
+  "lon": 11.88
+ },
+ "dish": [
+  0.572,
+  0.342,
+  0.745
+ ]
+}

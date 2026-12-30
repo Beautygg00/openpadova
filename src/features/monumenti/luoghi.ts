@@ -1,0 +1,2 @@
+import { amulea } from './amulea'; import { angeli } from './angeli'; import { boario, daniele, giorgio, grazie, scoletta, torresino, zacco } from './boario'; import { gattamelata } from './gattamelata'; import { giustina } from './giustina'; import type { Monumento } from './kit'; import { santo } from './santo';
+export const luoghi: Monumento[] = [giustina, amulea, angeli, santo, gattamelata, boario, zacco, daniele, torresino, giorgio, scoletta, grazie];

@@ -1,0 +1,8 @@
+export type LL = readonly [lat: number, lon: number];
+  export const CENTRE: LL = [55.8609, -4.2514];
+export const PLACES: { to: string; road?: string; at: LL; near?: boolean }[] = [
+  { to: 'City Centre', at: CENTRE }, { to: 'Partick', at: [55.8708, -4.3104] }, { to: 'Dumbarton', road: 'A82', at: [55.944, -4.571] }, { to: 'Edinburgh', road: 'M8', at: [55.953, -3.188] }, { to: 'Greenock', road: 'M8', at: [55.949, -4.765] }, { to: 'Carlisle', road: 'M74', at: [54.894, -2.933] },
+  { to: 'Kilmarnock', road: 'M77', at: [55.611, -4.497] }, { to: 'Stirling', road: 'M80', at: [56.117, -3.937] }, { to: 'Paisley', road: 'A761', at: [55.846, -4.424] }, { to: 'Govan', at: [55.862, -4.311] }, { to: 'Dennistoun', at: [55.859, -4.215] }, { to: 'Shawlands', at: [55.830, -4.293] }, { to: 'Rutherglen', at: [55.828, -4.214] }, { to: 'Maryhill', road: 'A81', at: [55.897, -4.300] },
+  { to: 'Kelvingrove Art Gallery', at: [55.8686, -4.2906], near: true }, { to: 'Riverside Museum', at: [55.8651, -4.3064], near: true }, { to: 'Glasgow Cathedral', at: [55.8630, -4.2345], near: true }, { to: "People's Palace", at: [55.8500, -4.2378], near: true }, { to: 'Botanic Gardens', at: [55.8792, -4.2895], near: true }, { to: 'The Barras', at: [55.8553, -4.2350], near: true }];
+export const ZONE: LL[] = [[55.8668, -4.2668], [55.8668, -4.2560], [55.8655, -4.2440], [55.8615, -4.2378], [55.8560, -4.2430], [55.8535, -4.2440], [55.8560, -4.2580], [55.8570, -4.2670], [55.8620, -4.2710]];
+export const LINES = ['1', '1A', '2', '3', '4', '4A', '6', '6A', '7', '8', '9', '10', '15', '18', '34', '38', '57', '60', '61', '66', '75', '77', 'X19'];

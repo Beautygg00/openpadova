@@ -1,0 +1,2 @@
+export interface Way { id: number; a: number; b: number; name: string; cls: string; pts: Float32Array; at: Float32Array; len: number;   ys: Float32Array;   slab?: [number, number]; wl: number; wr: number; walk: number; lanes: number; oneway: boolean; deck: boolean; gl?: Float32Array; gr?: Float32Array; doors?: number[]; layer: number }
+export const level = (e: { ys: Float32Array; len: number }, s: number) => { const y = e.ys, t = Math.min(Math.max(s / (e.len || 1), 0), 1) * (y.length - 1), k = Math.min(t | 0, y.length - 2); return y[k] + (y[k + 1] - y[k]) * (t - k); };

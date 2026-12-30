@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crediti di Padova in bici</title>
+<link rel="icon" href="data:," type="image/svg+xml">
+<!-- What the licences ask us to say stands in the page itself; the single sources come from credits.json (tools/credit.mjs). -->
+<style>
+@font-face { font-family: 'Archivo'; src: url(journey/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+html { background: #fff; color: #101316; font: 400 14px/1.6 'Archivo', 'Helvetica Neue', Arial, sans-serif; font-synthesis: none; -webkit-text-size-adjust: 100%; }
+body { box-sizing: border-box; max-width: 860px; margin: 0 auto; padding: 8vh 24px 12vh; }
+h1 { margin: 0 0 40px; font-size: clamp(26px, 3vw, 44px); line-height: 1.15; font-weight: 400; letter-spacing: -.03em; }
+h2 { margin: 44px 0 10px; padding-top: 12px; border-top: 1px solid #101316; font-size: 14px; font-weight: 400; }
+p { margin: 0 0 10px; overflow-wrap: anywhere; } p span { display: block; color: #5d646a; }
+summary { cursor: pointer; margin: 0 0 12px; } i { font-style: normal; }
+a { color: inherit; text-underline-offset: 3px; }
+@media (min-width: 2000px) { html { font-size: 18px; } body { max-width: 1100px; } }
+</style>
+</head>
+<body>
+<h1>Crediti</h1>
+<p>Padova in bici è un omaggio non ufficiale e senza scopo di lucro. Nomi e marchi appartengono ai rispettivi proprietari. Non ha legami con enti, attività o istituzioni che si vedono nel gioco.</p>
+<h2>Da dove viene</h2>
+<p>Basato su <a href="https://github.com/thedigidon/open-glasgow">Open Glasgow</a>: codice con licenza MIT, modelli e materiali propri con licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>. Per questa edizione città, monumenti, testi e suoni di Glasgow sono stati sostituiti.</p>
+<p>Open Glasgow nasce a sua volta da <a href="https://github.com/asadbekdev/ride-around-sf">Ride Around SF</a> di Asadbek Noyibjonov, licenza MIT.</p>
+<h2>La mappa</h2>
+<p>&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Strade, edifici, acque, alberi e luoghi vengono da OpenStreetMap, con licenza <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a> (ODbL). La banca dati ricavata per il gioco, nella cartella <i>world</i>, è disponibile con la stessa licenza.</p>
+<h2>Prato, palazzi e statue</h2>
+<p>Altezze degli edifici, colori delle facciate, portici e posizione delle 78 statue del Prato vengono da OpenStreetMap e dagli appunti di SS80 Racing. Monumenti, palazzi e statue sono stati modellati via codice per questo gioco.</p>
+<h2>Materiali ereditati</h2>
+<p>Persone, bici, auto, alberi, texture e suoni arrivano da Open Glasgow e dagli autori elencati qui sotto. I modelli e i suoni con licenza CC BY sono stati modificati: semplificati, ridipinti, tagliati o filtrati. Il dettaglio di ogni modifica è in <a href="credits.json">credits.json</a>, i testi delle licenze in <a href="licenze.txt">licenze.txt</a>.</p>
+<div id="list"></div>
+<script>
+// OLD: parts of Open Glasgow that this edition does not show; their makers stay named, last
+var PART = { city: 'Città', engine: 'Motore', journey: 'Titolo e mappa', ground: 'Strade e terreno', trees: 'Alberi', furniture: 'Arredo urbano', people: 'Persone e animali', cars: 'Auto', rider: 'Chi pedala', wheels: 'Biciclette', sound: 'Suoni', prato: 'Prato della Valle' }, OLD = /^(blocks|bridges|far|fuel|landmarks|motorway|reels|shops|tenements|vehicles|yards)$/, GONE = /^(cablecar|streetcar|camps|market|phone|sites|tags)$/;
+fetch('credits.json').then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (all) {
+  var by = new Map(), old = [], box = document.getElementById('list'), add = function (up, tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; up.appendChild(e); return e; };
+  function one(up, c) { var p = add(up, 'p'), link = /^https?:/.test(c.url || ''), a = add(p, link ? 'a' : 'b', c.name); if (link) a.href = c.url; else a.style.fontWeight = 400; p.appendChild(document.createTextNode(', ' + c.by + '. ' + c.licence + '.')); }
+  all.forEach(function (c) { if (GONE.test(c.for) || GONE.test(c.by)) return; if (OLD.test(c.for)) { old.push(c); return; } if (!by.has(c.for)) by.set(c.for, []); by.get(c.for).push(c); });
+  by.forEach(function (list, what) { add(box, 'h2', PART[what] || what); list.forEach(function (c) { one(box, c); }); });
+  add(box, 'h2', 'Altre fonti di Open Glasgow'); add(box, 'p', 'Materiali del progetto di partenza, usati in parte o non visibili in questa edizione.'); var d = add(box, 'details'); add(d, 'summary', 'Mostra l’elenco'); old.forEach(function (c) { one(d, c); });
+}).catch(function () { document.getElementById('list').innerHTML = '<h2>Singole fonti</h2><p>L’elenco non si è caricato. Si trova in <a href="credits.json">credits.json</a>.</p>'; });
+</script>
+</body>
+</html>

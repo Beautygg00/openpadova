@@ -1,0 +1,5 @@
+import type { Building } from '../../core/shapes'; import type { TileData } from '../../core/tile'; import { houses, type House } from './house'; import type { RGB } from './styles';
+const lit = (c: RGB, soot: number): RGB => { const k = Math.min(1, Math.max(0, (soot * 1.05 - .38) / .62)), s = k * k * (3 - 2 * k) * .85, d = [.27, .25, .235]; return c.map((v, i) => (v / 255) ** 2.2 * (1 + (d[i] - 1) * s)) as RGB; };
+export function tones(t: TileData): { id: number; wall: RGB; back: RGB; roof: RGB; glass: number }[] { return houses(t).map(h => ({ id: h.b.id, wall: lit(h.stone, h.soot), back: lit(h.rear, .35 + h.soot * .4), roof: h.roofed ? lit(h.slate, .5) : [.2, .21, .22], glass: h.family === 'georgian' ? .2 : .24 })); }
+const found = new WeakMap<TileData, Map<number, House>>();
+export function wallOf(b: Building, t: TileData): { wall: RGB; dress: RGB } | null { let m = found.get(t); if (!m) found.set(t, m = new Map(houses(t).map(h => [h.b.id, h]))); const h = m.get(b.id); if (!h) return null; const s = (c: RGB) => lit(c, h.soot).map(v => v ** (1 / 2.2) * 255) as RGB; return { wall: s(h.stone), dress: s(h.dress) }; }

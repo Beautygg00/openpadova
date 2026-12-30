@@ -1,0 +1,14 @@
+import { B, C, D, G, H, P, S, SIDES, V, type Home, type Opening, type Zone } from './home'; import type { Corner } from './outline';
+export interface Wall {   u: number; v: number; du: number; dv: number; L: number; side: number; face: number; cover: number; street: boolean; court: boolean; open: Opening[]; zones: Zone[];   out0: boolean; out1: boolean }
+const LEAST: Record<number, number> = { [D]: .85, [C]: 1.1, [V]: 1.7, [G]: 2.2, [H]: 1.2, [B]: 1.5, [S]: .8, [P]: .3 };
+export function walls(h: Home): Wall[] {
+  const S4 = SIDES(h.W, h.D), out: Wall[] = []; h.whole.forEach((ring, q) => {
+    const n = ring.length, turn = (k: number) => { const a = ring[(k + n - 1) % n], b = ring[k], c = ring[(k + 1) % n]; return (b.u - a.u) * (c.v - b.v) - (b.v - a.v) * (c.u - b.u); }; let round = 0; for (let k = 0; k < n; k++) round += ring[k].u * ring[(k + 1) % n].v - ring[(k + 1) % n].u * ring[k].v; const sign = q ? -Math.sign(round) : Math.sign(round);
+    for (let k = 0; k < n; k++) { const a: Corner = ring[k], b = ring[(k + 1) % n], L = Math.hypot(a.u - b.u, a.v - b.v); if (L < .05) continue; const du = (a.u - b.u) / L, dv = (a.v - b.v) / L, nu = -dv, nv = du, side = Math.abs(nv) >= Math.abs(nu) ? (nv > 0 ? 0 : 2) : nu > 0 ? 1 : 3;
+      const w: Wall = { u: b.u, v: b.v, du, dv, L, side, face: a.face, cover: a.cover, street: a.face === 1, court: q > 0, open: [], zones: [], out0: turn((k + 1) % n) * sign > 0, out1: turn(k) * sign > 0 }; out.push(w); const sd = h.sides[side], [su, sv, eu, ev] = S4[side], s0 = (b.u - su) * eu + (b.v - sv) * ev, s1 = (a.u - su) * eu + (a.v - sv) * ev, f = L / Math.max(s1 - s0, .01);
+      for (const z of sd.zones) { const x = Math.max(0, (z.a - s0) * f), y = Math.min(L, (z.b - s0) * f); if (y - x > .02) w.zones.push({ ...z, a: x, b: y }); } if (!w.zones.length) w.zones.push({ a: 0, b: L, ...h.wall }); w.zones[0].a = 0; w.zones[w.zones.length - 1].b = L;
+      if (a.face === 2 || L < 1) continue; const end = Math.min(.28, L * .12), put: Opening[] = [];
+      for (const o of sd.open) { if (o.u <= s0 || o.u >= s1) continue; const wide = Math.min(o.w, L - 2 * end); if (wide < o.w && wide < (LEAST[o.k] ?? .45)) continue; put.push({ ...o, w: wide, u: Math.min(L - end - wide / 2, Math.max(end + wide / 2, (o.u - s0) * f)) }); }
+      const rank = (o: Opening) => o.k === C || o.k === D ? 0 : o.k === V || o.k === G ? 1 : 2; put.sort((x, y) => rank(x) - rank(y) || x.u - y.u);   const rows: Opening[][] = []; for (const o of put) { let ok = true; for (let f = Math.max(0, o.floor - 1); ok && f <= o.floor + 1; f++) for (const p of rows[f] ?? []) if (Math.abs(p.u - o.u) < (p.w + o.w) / 2 + .06 && p.s < o.t - .02 && o.s < p.t - .02) { ok = false; break; } if (ok) { (rows[o.floor] ??= []).push(o); w.open.push(o); } } w.open.sort((x, y) => x.u - y.u);
+    } }); return out;
+}

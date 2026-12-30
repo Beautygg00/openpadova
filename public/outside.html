@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<meta name="robots" content="noindex">
+<title>Padova in bici</title>
+<!-- The page for whoever opens the game's link inside Instagram, TikTok, Facebook and the like. Their built-in browsers often do not turn, have no full screen and little memory, so nobody plays there: index.html sends them here before it loads anything (the same list of names), and this page leads on to Safari or Chrome.
+Opened there through the app's own menu, it goes straight to the game. `?inside=ios` or `?inside=android` shows it anywhere; `./?inside=no` plays all the same.
+What works (looked up December 2026, not tried on real phones by us): on Android an intent:// address opens the phone's own browser. On iPhones no address does so dependably (x-safari-https:// comes and goes with Instagram's versions): the button tries it, and the way through the menu stands there from the start. -->
+<script>
+var ASK = (/[?&]inside=(\w+)/.exec(location.search) || [])[1], INSIDE = ASK ? ASK !== 'no' : /Instagram|Barcelona|FBAN|FBAV|FB_IAB|IABMV|musical_ly|Bytedance|TikTok|Snapchat/i.test(navigator.userAgent);
+if (!INSIDE) location.replace('./' + (ASK ? '?inside=no' : ''));
+</script>
+<style>
+@font-face{font-family:"Archivo";src:url(journey/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b0f14;-webkit-text-size-adjust:100%}body{color:#fff;font:400 15px/1.5 "Archivo","Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent}#o{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:calc(env(safe-area-inset-top) + 18px) 24px calc(env(safe-area-inset-bottom) + 26px);background:linear-gradient(180deg,rgba(6,9,13,.78) 0,rgba(6,9,13,.2) 34%,rgba(6,9,13,.3) 52%,rgba(6,9,13,.9) 84%),url(journey/outside.jpg) 50% 40%/cover #0b0f14}#m{align-self:flex-end;display:flex;gap:12px;align-items:flex-start;text-align:right}#m svg{flex:none;width:26px;height:44px;margin:0 2px 0 0;animation:up 1.8s ease-in-out infinite}@keyframes up{50%{transform:translateY(-6px)}}@media (prefers-reduced-motion:reduce){#m svg{animation:none}}#m.lit{outline:1px solid #fff;outline-offset:12px}h1{margin:0 0 6px;font-size:26px;line-height:1.2;font-weight:400;letter-spacing:-.02em}p{margin:0;max-width:34ch}button{font:inherit;border:0;border-radius:0;margin:0;cursor:pointer;touch-action:manipulation}#go{display:block;width:100%;max-width:420px;margin:22px 0 4px;padding:18px 20px 17px;background:#fff;color:#101316;font-size:17px;line-height:1.2;text-align:left}#copy{padding:14px 0;min-height:44px;background:none;color:#fff;text-decoration:underline;text-underline-offset:4px}@media (orientation:landscape) and (max-height:480px){#o{gap:12px}#go{margin-top:12px}}
+</style>
+</head>
+<body>
+<div id="o">
+  <div id="m" role="note"><span id="way"></span><svg viewBox="0 0 26 44" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><path d="M13 43V2M3 12 13 2l10 10"/></svg></div>
+  <main><h1>Padova</h1><p id="why"></p><button id="go" type="button"></button><button id="copy" type="button">Copia il link</button></main>
+</div>
+<script>
+(function () {
+  if (!INSIDE) return; var D = document, U = navigator.userAgent, id = function (n) { return D.getElementById(n); }, menu = id('m'), go = id('go'), c = id('copy');
+  var android = ASK ? ASK === 'android' : /Android/.test(U);
+  var to = android ? 'il browser' : 'Safari', clean = location.host + location.pathname.replace(/[^/]*$/, ''), link = location.protocol + '//' + clean;
+  var way = android ? 'intent://' + clean + '#Intent;scheme=' + location.protocol.slice(0, -1) + ';action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end' : 'x-safari-' + link;
+  function copy(done) {
+    var old = function () { var t = D.createElement('textarea'); t.value = link; t.style.cssText = 'position:fixed;opacity:0'; D.body.appendChild(t); t.select(); t.setSelectionRange(0, 999); var ok = false; try { ok = D.execCommand('copy'); } catch (e) { /* not here */ } t.remove(); done(ok); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(function () { done(true); }, old); else old();
+  }
+  id('way').innerHTML = 'Tocca <b>' + (android ? '\u22ee' : '\u2022\u2022\u2022') + '</b> qui in alto,<br>poi scegli ' + (android ? 'Apri nel browser' : 'Apri nel browser esterno');
+  id('why').textContent = 'Per giocare apri la pagina ' + (android ? 'nel browser.' : 'in Safari.'); go.textContent = 'Gioca ' + (android ? 'nel browser' : 'in Safari');
+  go.onclick = function () {
+    var gone = false, off = function () { gone = true; }, t = Date.now(); D.addEventListener('visibilitychange', off, { once: true }); addEventListener('pagehide', off, { once: true });
+    try { if (android) location.href = way; else window.open(way, '_blank'); } catch (e) { /* the menu, then */ }
+    setTimeout(function () { if (gone || D.hidden || Date.now() - t > 4000) return; menu.className = 'lit'; go.textContent = 'Usa il menu in alto'; copy(function (ok) { if (ok) c.textContent = 'Link copiato: incollalo ' + (android ? 'nel browser' : 'in Safari'); }); }, 1500);
+  };
+  c.onclick = function () { copy(function (ok) { c.textContent = ok ? 'Link copiato: incollalo ' + (android ? 'nel browser' : 'in Safari') : clean; }); };
+})();
+</script>
+</body>
+</html>

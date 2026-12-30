@@ -1,0 +1,8 @@
+import type { Mesh, TileData } from '../../core/tile'; import { split, square } from '../../core/parts'; import { Pen } from './pen'; import { houses, type House } from './house'; import { coat, fronts } from './front'; import { backs } from './back'; import { roofs, shape } from './roof'; import { blocks } from './door'; import { clear, taken } from '../ornament/set'; import { begin } from './worked';
+const D = new Pen(), K = new Pen(), L = new Pen(), NONE = new Pen(); D.grooves = true;
+export function draw(h: House, solid: Pen, cut: Pen, fine: boolean) { const c = coat(h), r = shape(h); fronts(h, c, solid, cut, fine); backs(h, c, solid, r, fine); roofs(h, c, solid, r, fine); }
+export function build(t: TileData, lod: 0 | 1): { detail: Mesh | null; cut: Mesh | null; plain: Mesh | null; n: number; blocks: Float32Array;   dress: Float32Array | null } | null {
+  const list = houses(t); if (!list.length) return null; D.reset(); K.reset(); L.reset(); NONE.reset(); blocks.length = 0; clear();   const d: number[] = [], k: number[] = [], l: number[] = [];
+  for (const h of list) { const w = h.main!, q = square(w.x + w.ux * w.len / 2, w.z + w.uz * w.len / 2); if (!lod) { begin(h); draw(h, D, K, true); d.push(D.i, q); k.push(K.i, q); } const steps = blocks.length; draw(h, L, NONE, false); if (!lod) blocks.length = steps; l.push(L.i, q); }
+  const detail = lod ? null : D.done(), cut = lod ? null : K.done(), plain = L.done(); if (detail) split(detail, d); if (cut) split(cut, k); if (plain) split(plain, l); return { detail, cut, plain, n: list.length, blocks: Float32Array.from(blocks), dress: taken() };
+}

@@ -1,0 +1,14 @@
+import { TileData } from '../../core/tile'; import { Pen } from './pen'; import { plan, type Plan } from './place'; import { Roofs, type Solid } from './survey'; import { draw } from './things';
+const plans = new Map<string, Plan & { near: boolean }>();   const SMALL = new Set(['moss', 'grass', 'cable', 'vent', 'nest', 'spike']);
+export interface Ask { id: number; key: string; lod: 0 | 1; i: number; j: number; a: Record<string, any>; meta: any; dress: (Float32Array | null)[] }
+  const solids = new Map<number, Solid[]>(); interface Piece { solid?: number; name: 'pos' | 'index'; from: number; long: number; part: any; drop?: boolean }
+self.onmessage = ({ data: q }: MessageEvent<Ask & Piece>) => {
+  if (q.solid !== undefined) { let l = solids.get(q.id); if (!l) solids.set(q.id, l = []); const o = (l[q.solid] ??= {} as Solid) as any; (o[q.name] ??= new q.part.constructor(q.long)).set(q.part, q.from); return; } if (q.drop) { solids.delete(q.id); return; }
+  try {
+    const at = performance.now(); let p = plans.get(q.key); if (!p || q.lod === 0 && !p.near) { const t = new TileData(q.i, q.j, { a: q.a, meta: q.meta } as any); p = { ...plan(t, new Roofs(solids.get(q.id) ?? []), q.dress), near: q.lod === 0 }; plans.set(q.key, p); }
+    const far = q.lod === 1, out: { mesh: any; soft: boolean; small: boolean }[] = [], pens = Array.from({ length: far ? 1 : 5 }, () => [new Pen(), new Pen()]); for (const t of p.things) { const small = SMALL.has(t.what), bush = t.what === 'buddleia'; if (far && small) continue; if (!small) draw(pens[0][0], pens[0][1], t, far || bush); if (!far && (small || bush)) { const k = 1 + (t.x > 128 ? 1 : 0) + (t.z > 128 ? 2 : 0); draw(pens[k][0], pens[k][1], t, false); } }
+    const perches = Float32Array.from(p.perches), move: Transferable[] = [perches.buffer]; pens.forEach((l, k) => l.forEach((pen, s) => { const m = pen.done(); if (!m) return; bound(m); for (const v of Object.values(m.attrs)) move.push(v.array.buffer as ArrayBuffer); move.push(m.index!.buffer as ArrayBuffer); out.push({ mesh: m, soft: s === 1, small: k > 0 }); }));
+    solids.delete(q.id); (self as any).postMessage({ id: q.id, out, flags: p.things.filter(t => t.what === 'pole' && t.b).map(t => [t.x + q.i * 256, t.y + t.h, t.z + q.j * 256]), puffs: p.puffs, perches, n: p.things.length, ms: performance.now() - at }, move);
+  } catch (e) { (self as any).postMessage({ id: q.id, error: String((e as Error)?.stack ?? e) }); }
+};
+function bound(m: any) { const p = m.attrs.position.array as Float32Array, b = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9, 0]; for (let k = 0; k < p.length; k += 3) for (let a = 0; a < 3; a++) { if (p[k + a] < b[a]) b[a] = p[k + a]; if (p[k + a] > b[a + 3]) b[a + 3] = p[k + a]; } for (let a = 0; a < 3; a++) { b[a] -= 2; b[a + 3] += 2; } b[6] = Math.hypot(b[3] - b[0], b[4] - b[1], b[5] - b[2]) / 2; m.bounds = b; }

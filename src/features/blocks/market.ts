@@ -1,0 +1,43 @@
+import { rnd, type Building } from '../../core/shapes'; import { at, box, colour, lathe, mould, plain, plate, solid, style, type RGB, type Run } from './pen'; import { BLOND, RED, datum, hex, highest, lod, lowest, mixc, mul, pick, rear, backOf, shopTop, hidden, slopes, t, type Shape } from './kit';
+import { spans } from './lots'; import { hanger, marker, pierce } from './worked'; import { paint, stone } from '../ornament/set'; import { weather } from '../ornament/weather'; import { crest, plant } from './skyline'; import type { Opening } from '../ornament/front'; import { downpipe } from './kit';
+type Look = 'hall' | 'banded' | 'arcade';
+const CORNICE = [[0, 0], [.05, .02], [.05, .18], [.12, .24], [.12, .4], [.2, .46], [.62, .52], [.62, .68], [.7, .76], [.74, .86], [0, .94]];
+function beats(b: Building, r: Run, most: number): number[] {
+  const [x0, z0, nx, nz] = at(r, 0), L = r.L, ex = (r.x[r.x.length - 1] - r.x[0]) / L, ez = (r.z[r.z.length - 1] - r.z[0]) / L, cut = new Set<number>([0, L]);
+  for (const s of spans(t)) if (s.b.id === b.id && s.nx * nx + s.nz * nz > .9) for (const q of s.units) for (const u of [q.u0, q.u1]) { const X = s.ox + s.tx * u, Z = s.oz + s.tz * u, v = (X - x0) * ex + (Z - z0) * ez; if (v > .5 && v < L - .5 && Math.abs((X - x0) * nx + (Z - z0) * nz) < 1.5) cut.add(Math.round(v * 20) / 20); }
+  const l = [...cut].sort((p, q) => p - q), out: number[] = [0]; for (let k = 1; k < l.length; k++) { const a = out[out.length - 1], z = l[k]; if (z - a < 2.4 && z < L) continue; if (z - a < 2.4 && out.length > 1) out.pop(); const from = out[out.length - 1], n = Math.max(1, Math.round((z - from) / most)); for (let i = 1; i <= n; i++) out.push(from + (z - from) * i / n); } return out;
+}
+export function market(b: Building, s: Shape, key: number, all?: Look) {
+  const red = hex(pick(RED, rnd(key, 4))), blond = hex(pick(BLOND, rnd(key, 5))), yt = Math.max(b.eave, (b.lo + b.hi) / 2 + 8.4), fronts = s.runs.filter(r => r.face === 1 && r.L > 3).sort((p, q) => q.L - p.L), south = (r: Run) => r.nz[r.nz.length >> 1] > .8, east = (r: Run) => r.nx[r.nx.length >> 1] > .8;
+  for (const r of s.runs) {
+    if (r.face === 2) { colour(mul(red, .9)); hidden(r, b, 'brickold', yt); solid(r, 0, r.L, Math.min(yt, b.lo + r.cover - .3), yt, datum); continue; } if (r.face !== 1) { rear(b, r, yt, backOf(key, true), key); continue; }
+    const look: Look = all ?? (south(r) && r.L > 20 ? 'hall' : east(r) ? 'banded' : 'arcade'), c = look === 'arcade' ? blond : red, m = mixc(c, hex(0xd8cfbb), look === 'arcade' ? .1 : .04), foot = Math.min(yt - 2.6, b.trade ? shopTop(r, b) : highest(r, b) + 4); stone(m, .75); paint(hex(0x2c2a26));
+    colour(c); style(look === 'arcade' ? 'ashlar' : 'channel'); plain(); solid(r, 0, r.L, lowest(r, b), foot, datum, true); if (r.L < 2.5) { solid(r, 0, r.L, foot, yt, datum); continue; }
+    const cuts = beats(b, r, look === 'banded' ? 7 : look === 'hall' ? 8.6 : 3.2); look === 'hall' ? hall(r, b, cuts, foot, yt, c, m, key) : look === 'banded' ? banded(r, b, cuts, foot, yt, c, m, key) : arcade(r, foot, yt, c, m, key);
+    if (!lod && r.nx.length < 3) weather({ L: r.L, style: 'palazzo', seed: key + (r.L | 0), openings: [], floors: [{ y0: foot, y1: yt }], bays: [], G: lowest(r, b), y0: foot, shop: b.trade > 0, yc: yt - .95, ch: .9, out: .7, yt }, 1, marker(r));
+  }
+  for (const g of s.rings) { const on = (k: number) => g.face[k] === 1; colour(mixc(red, hex(0x8a7a6c), .2)); style('trim'); mould(g, on, CORNICE, yt - .95); }
+  slopes(s, yt, Math.max(b.top, yt + 3), Math.min(s.a, s.b) * .55, hex(0x5f666c), mul(red, .85), 'slate', 'brickold'); const main = fronts[0]; if (main) { crest('block', main, yt - .05, red, mixc(red, hex(0xd8cfbb), .06), 'ashlar', 'trim', key); }
+  const long = fronts.find(r => r !== main && r.L > 12) ?? main; if (long) plant(b, { ...s, runs: [long] }, yt - .1, yt, mul(red, .9), key);
+}
+function hall(r: Run, b: Building, cuts: number[], foot: number, yt: number, c: RGB, m: RGB, key: number) {
+  const top = yt - 1.75, H = hanger(r), M = marker(r); for (let k = 0; k + 1 < cuts.length; k++) {
+    const a = cuts[k], z = cuts[k + 1], u = (a + z) / 2, w = Math.min(z - a - 1.5, (top - foot - .35) * 2, 4.6); colour(c); if (lod || w < 1.4) { style('channel'); solid(r, a, z, foot, yt, datum); continue; }
+    const O: Opening = { u, w, y: foot + .12, h: w / 2 + .02, head: 'round', bay: k, floor: 0, deep: .24 }; pierce(r, a, z, foot, yt, O, 'channel', 'ashlar', 40 + k, m, 1, .9);
+    for (const [q, d, out] of [[w / 2 + .3, .3, .1], [w / 2 - .22, .16, -.16]]) { colour(m); style('trim'); const n = 14; for (let i = 0; i < n; i++) { const p = (j: number, e: number) => { const t0 = Math.PI * j / n; return [u + Math.cos(t0) * e, foot + .14 + Math.sin(t0) * e]; }; plate(r, [p(i, q - d), p(i, q), p(i + 1, q), p(i + 1, q - d)], out, .14); } }
+    const y = foot + .14 + w * .2, R = Math.min(.62, w * .16); H('wreath', u, y - R, -.235, R * 2, R * 2, 1.6); H('lion', u, y - R * .45, -.235, R * .9, R * .9, 1.2); H('swag', u - w * .3, foot + .2, -.235, w * .24, w * .13); H('swag', u + w * .3, foot + .2, -.235, w * .24, w * .13); H('cartouche', u, foot + w / 2 + .1, .1, .6, .7);
+  }
+  colour(m); style('trim'); box(r, r.L / 2, r.L, .16, top - .02, top + .3, true, true); box(r, r.L / 2, r.L, .2, top + .3, top + .36, true, true); if (!lod) { box(r, r.L / 2, r.L, .1, foot - .2, foot, true, true); M('ledge', r.L / 2, foot - .2, r.L, .7, .8); }
+  for (const [k, v] of cuts.entries()) { const u = Math.min(r.L - .5, Math.max(.5, v)), g = lowest(r, b), [x, z] = at(r, u, .34), base = highest(r, b) + 1.25; colour(m); style('ashlar'); box(r, u, .98, .72, g, base, true); style('trim'); box(r, u, 1.06, .78, base - .14, base, true, true); box(r, u, 1, .74, top, yt - .9, false, true);
+    if (lod) { colour(m); style('trim'); lathe(x, z, [[.33, base], [.29, top]], 8); continue; } H('column-corinthian', u, base, .02, .68, top - base, 1.05); M('ledge', u, top, 1.1, 2.2, 1);   colour(m); style('trim'); box(r, u, .82, .5, yt - .05, yt + .62, true, true, -.2); box(r, u, .96, .62, yt + .62, yt + .74, true, true, -.14); lathe(...((q: number[]) => [q[0], q[1]] as const)(at(r, u, .04)), [[.12, yt + .74], [.12, yt + .86], [.27, yt + 1.02], [.3, yt + 1.18], [.2, yt + 1.38], [.05, yt + 1.46], [0, yt + 1.6]], 10); if (rnd(key, 30 + k) < .5) M('leak', u + .3, top, .9, 4, .8); }
+}
+function banded(r: Run, b: Building, cuts: number[], foot: number, yt: number, c: RGB, m: RGB, key: number) {
+  colour(c); style('channel'); solid(r, 0, r.L, foot, yt, datum); const y0 = foot + .55; colour(m); style('trim'); box(r, r.L / 2, r.L, .2, y0 - .22, y0, true, true); if (lod) return; box(r, r.L / 2, r.L, .13, y0 - .34, y0 - .22, false, true); colour(c); style('ashlar'); const n = Math.max(2, Math.round((yt - 1.05 - y0) / .5)), h = (yt - 1.05 - y0) / n; for (let k = 0; k < n; k++) box(r, r.L / 2, r.L, .055, y0 + k * h + .03, y0 + (k + 1) * h - .03, true, true);
+  const M = marker(r), H = hanger(r); for (const [k, v] of cuts.entries()) { const u = Math.min(r.L - .45, Math.max(.45, v)); colour(c); style('ashlar'); box(r, u, .62, .1, lowest(r, b), y0 - .34, true); H('panel-plain', u, foot - .75, .1, .42, .8); M('foot', u, highest(r, b) - .05, .9, 1.2, 1); if (k % 3 === 1) downpipe(r, Math.min(r.L - .2, u + .5), highest(r, b), yt - 1, hex(0x2c2624)); if (rnd(key, 60 + k) < .4) H('vent', u + 1.4, foot + .75 + rnd(key, 70 + k), .055); }
+}
+function arcade(r: Run, foot: number, yt: number, c: RGB, m: RGB, key: number) {
+  const top = yt - 1.3, n = Math.max(1, Math.round(r.L / 3.15)), w = r.L / n; if (lod || r.nx.length > 1) { colour(c); style('ashlar'); solid(r, 0, r.L, foot, yt, datum); colour(m); style('trim'); for (let k = 0; k <= n; k++) box(r, Math.min(r.L - .3, Math.max(.3, k * w)), .6, .14, foot + .3, top); return; }
+  const H = hanger(r), M = marker(r), oh = Math.min(top - foot - .75, 3.4), ow = Math.min(1.55, w * .52); for (let k = 0; k < n; k++) { const u = (k + .5) * w; colour(c); pierce(r, k * w, (k + 1) * w, foot, yt, { u, w: ow, y: foot + .55, h: oh, head: 'round', bay: k, floor: 0, deep: .28 }, 'ashlar', 'panehall', 60 + k, m, 1, .9); H('win-round', u, foot + .55, -.276, ow, oh); H(rnd(key, 3) < .5 ? 'case-round-mask' : 'case-round', u, foot + .55, 0, ow, oh); H('apron-balusters', u, foot + .55, 0, ow, .4); if (rnd(key, 80 + k) < .6) M('sill', u, foot + .5, ow + .3, .9, .9); }
+  for (let k = 0; k <= n; k++) for (const e of [-.24, .24]) { const u = k * w + e; if (u < .15 || u > r.L - .15) continue; H('pilaster-corinthian', u, foot + .1, 0, .36, top - foot - .1); }
+  colour(m); style('trim'); box(r, r.L / 2, r.L, .12, foot - .06, foot + .1, true, true); box(r, r.L / 2, r.L, .16, top, top + .3, true, true);
+}

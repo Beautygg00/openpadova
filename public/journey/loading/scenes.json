@@ -1,0 +1,122 @@
+[
+ {
+  "id": "prato",
+  "name": "Prato della Valle",
+  "ink": "#0b1420",
+  "glow": "#ffb347",
+  "front": {
+   "x": 0.5542,
+   "y": 0.0397,
+   "w": 0.2517
+  },
+  "drift": {
+   "back": [
+    -0.006,
+    0,
+    1.03
+   ],
+   "front": [
+    0.008,
+    -0.004,
+    1.045
+   ]
+  },
+  "text": "left"
+ },
+ {
+  "id": "giustina",
+  "name": "Santa Giustina",
+  "ink": "#160a18",
+  "glow": "#ffc45a",
+  "front": {
+   "x": 0.27,
+   "y": 0.267,
+   "w": 0.76
+  },
+  "drift": {
+   "back": [
+    0.006,
+    0,
+    1.03
+   ],
+   "front": [
+    -0.008,
+    -0.004,
+    1.045
+   ]
+  },
+  "text": "left"
+ },
+ {
+  "id": "loggia",
+  "name": "Loggia Amulea",
+  "ink": "#0a1622",
+  "glow": "#ff8b4a",
+  "front": {
+   "x": 0.33,
+   "y": 0.3074,
+   "w": 0.7
+  },
+  "drift": {
+   "back": [
+    -0.006,
+    0,
+    1.03
+   ],
+   "front": [
+    0.008,
+    -0.004,
+    1.045
+   ]
+  },
+  "text": "left"
+ },
+ {
+  "id": "gattamelata",
+  "name": "Gattamelata",
+  "ink": "#07161a",
+  "glow": "#8ff0c0",
+  "front": {
+   "x": 0.5148,
+   "y": 0.0793,
+   "w": 0.2904
+  },
+  "drift": {
+   "back": [
+    0.006,
+    0,
+    1.03
+   ],
+   "front": [
+    -0.008,
+    -0.004,
+    1.045
+   ]
+  },
+  "text": "left"
+ },
+ {
+  "id": "santo",
+  "name": "Il Santo",
+  "ink": "#0c0f26",
+  "glow": "#ffd166",
+  "front": {
+   "x": 0.43,
+   "y": 0.0851,
+   "w": 0.52
+  },
+  "drift": {
+   "back": [
+    -0.006,
+    0,
+    1.03
+   ],
+   "front": [
+    0.008,
+    -0.004,
+    1.045
+   ]
+  },
+  "text": "left"
+ }
+]

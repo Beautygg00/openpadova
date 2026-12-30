@@ -1,0 +1,188 @@
+[
+ {
+  "id": "prato",
+  "n": "Prato della Valle",
+  "kind": "landmark",
+  "area": "Prato della Valle",
+  "x": 2,
+  "z": -118,
+  "r": 80,
+  "fact": "Con quasi novantamila metri quadrati è una delle piazze più grandi d’Europa.",
+  "start": 1
+ },
+ {
+  "id": "memmia",
+  "n": "Isola Memmia",
+  "kind": "landmark",
+  "area": "Prato della Valle",
+  "x": 41,
+  "z": -2,
+  "r": 75,
+  "fact": "L’isola prende il nome da Andrea Memmo, che nel 1775 avviò la sistemazione del Prato. Intorno al canale ci sono 78 statue."
+ },
+ {
+  "id": "giustina",
+  "n": "Basilica di Santa Giustina",
+  "kind": "landmark",
+  "area": "Prato della Valle",
+  "x": 270,
+  "z": 225,
+  "r": 115,
+  "fact": "Basilica benedettina coronata da otto cupole. La facciata in mattoni è rimasta senza rivestimento.",
+  "start": 1
+ },
+ {
+  "id": "loggia",
+  "n": "Loggia Amulea",
+  "kind": "landmark",
+  "area": "Prato della Valle",
+  "x": -86,
+  "z": -47,
+  "r": 48,
+  "fact": "Loggia neogotica dell’Ottocento. Le statue di Dante e Giotto sono di Vincenzo Vela.",
+  "start": 1
+ },
+ {
+  "id": "angeli",
+  "n": "Palazzo Angeli",
+  "kind": "landmark",
+  "area": "Prato della Valle",
+  "x": -14,
+  "z": -180,
+  "r": 34,
+  "fact": "Palazzo del Quattrocento all’angolo del Prato. Ospita il Museo del Precinema, con le sue lanterne magiche."
+ },
+ {
+  "id": "zacco",
+  "n": "Palazzo Zacco",
+  "kind": "landmark",
+  "area": "Prato della Valle",
+  "x": -131,
+  "z": 41,
+  "r": 45,
+  "fact": "Palazzo del Cinquecento affacciato sul lato ovest del Prato."
+ },
+ {
+  "id": "foro",
+  "n": "Ex Foro Boario",
+  "kind": "landmark",
+  "area": "Prato della Valle",
+  "x": 49,
+  "z": 165,
+  "r": 55,
+  "fact": "Qui si teneva il mercato del bestiame: il nome viene da lì."
+ },
+ {
+  "id": "santo",
+  "n": "Basilica del Santo",
+  "kind": "landmark",
+  "area": "Santo",
+  "x": 390,
+  "z": -335,
+  "r": 115,
+  "fact": "Iniziata nel 1232 per custodire la tomba di sant’Antonio, morto l’anno prima. Per i padovani è semplicemente il Santo.",
+  "start": 1
+ },
+ {
+  "id": "gattamelata",
+  "n": "Gattamelata",
+  "kind": "landmark",
+  "area": "Santo",
+  "x": 313,
+  "z": -341,
+  "r": 32,
+  "fact": "Monumento equestre in bronzo di Donatello, del 1453. Il cavaliere è il condottiero Erasmo da Narni."
+ },
+ {
+  "id": "sangiorgio",
+  "n": "Oratorio di San Giorgio",
+  "kind": "landmark",
+  "area": "Santo",
+  "x": 327,
+  "z": -274,
+  "r": 22,
+  "fact": "Affrescato da Altichiero da Zevio alla fine del Trecento. Dal 2021 è patrimonio UNESCO con gli altri cicli padovani del secolo."
+ },
+ {
+  "id": "scoletta",
+  "n": "Scoletta del Santo",
+  "kind": "landmark",
+  "area": "Santo",
+  "x": 317,
+  "z": -264,
+  "r": 22,
+  "fact": "Sede della confraternita di sant’Antonio. Al primo piano ci sono tre affreschi di Tiziano giovane."
+ },
+ {
+  "id": "orto",
+  "n": "Orto Botanico",
+  "kind": "landmark",
+  "area": "Orto Botanico",
+  "x": 320,
+  "z": -95,
+  "r": 65,
+  "fact": "Fondato nel 1545, è il più antico orto botanico universitario ancora nella sua sede originaria. È patrimonio UNESCO dal 1997.",
+  "start": 1
+ },
+ {
+  "id": "daniele",
+  "n": "Chiesa di San Daniele",
+  "kind": "landmark",
+  "area": "San Daniele",
+  "x": 26,
+  "z": -285,
+  "r": 35,
+  "fact": "Porta il nome di uno dei quattro santi patroni di Padova."
+ },
+ {
+  "id": "umberto",
+  "n": "Via Umberto I",
+  "kind": "landmark",
+  "area": "San Daniele",
+  "x": -28,
+  "z": -370,
+  "r": 40,
+  "fact": "Porta dal Prato al centro, in gran parte sotto i portici. Ci passa anche il tram.",
+  "start": 1
+ },
+ {
+  "id": "torresino",
+  "n": "Torresino",
+  "kind": "landmark",
+  "area": "Centro storico",
+  "x": -309,
+  "z": -207,
+  "r": 45,
+  "fact": "Chiesa del primo Settecento dedicata a Santa Maria del Pianto. Per tutti è il Torresino."
+ },
+ {
+  "id": "servi",
+  "n": "Santa Maria dei Servi",
+  "kind": "landmark",
+  "area": "Centro storico",
+  "x": -34,
+  "z": -668,
+  "r": 40,
+  "fact": "Chiesa gotica della fine del Trecento, con un portico lungo il fianco. Conserva un crocifisso in legno di Donatello."
+ },
+ {
+  "id": "francesco",
+  "n": "San Francesco Grande",
+  "kind": "landmark",
+  "area": "Centro storico",
+  "x": 351,
+  "z": -699,
+  "r": 45,
+  "fact": "Nacque nel Quattrocento accanto all’ospedale voluto da Sibilia de’ Cetto e Baldo Bonafari."
+ },
+ {
+  "id": "riviera",
+  "n": "Riviera Tito Livio",
+  "kind": "landmark",
+  "area": "Centro storico",
+  "x": 75,
+  "z": -690,
+  "r": 45,
+  "fact": "Costeggiava il Naviglio, il canale interno della città interrato negli anni Cinquanta."
+ }
+]

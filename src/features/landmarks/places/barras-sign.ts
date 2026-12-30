@@ -1,0 +1,84 @@
+import { rnd, TAU, type P2, type Paint, type Shape } from '../kit'; import type { Glow } from '../neon';
+import { blend, faded, lamp, shade, wash4 } from './barras-bits';
+const { cos, sin, hypot, max, PI } = Math;
+type Neon = [Paint, Paint]; const neon = (day: number, night: number, glow = 1): Neon => [faded(day, .07, .28), { ...lamp(night, glow), ao: 0 }];
+  const RED = neon(0xdcd8d0, 0xff0818), CREAM = neon(0xe2dfd6, 0xffd0b0, .65), GREEN = neon(0xdcddd6, 0x08e040), BLUE = neon(0xe0e2e2, 0x1c60ff), WHITE = neon(0xe2e3e0, 0x9cc0ff, .75), AMBER = neon(0xd9d2b0, 0xff4a04), YELLOW = neon(0xdcd3a4, 0xffb010), TRAY: Paint = { c: 0x4d4037, rough: .75, metal: .1, rain: .7, soot: .3 }, FACE = faded(0xc3c0b6, .36, .6), CLIP: Paint = { c: 0xc4c2b9, rough: .45 }, WIRE: Paint = { c: 0x6d665c, rough: .6, metal: .3 };
+const glass = (s: Shape, a: [number, number, number], b: [number, number, number], r: number, p: Neon, n = 5) => { s.paint(p[0]); s.rod(a, b, r, n); const l = hypot(b[0] - a[0], b[1] - a[1]) || 1, u = (b[1] - a[1]) / l * r * .52, v = -(b[0] - a[0]) / l * r * .52, z = r * 1.04; s.paint(p[1]); s.quad([a[0] + u, a[1] + v, a[2] + z], [b[0] + u, b[1] + v, b[2] + z], [b[0] - u, b[1] - v, b[2] + z], [a[0] - u, a[1] - v, a[2] + z]); };
+export const at = (x: number, y: number): P2 => [-16.3 + x * .0232, 13.92 - (y - 22) * .0217];
+const A = (dx: number) => (p: number[]): P2 => at(160 + dx + p[0] / 4, 100 + p[1] / 4), L = A(0), R = A(470);
+function soft(p: P2[], n: number, closed = false): P2[] {
+  const o: P2[] = [], m = p.length, g = (i: number) => closed ? p[(i + m) % m] : p[max(0, Math.min(m - 1, i))]; for (let i = 0; i < (closed ? m : m - 1); i++) { const [a, b, c, d] = [g(i - 1), g(i), g(i + 1), g(i + 2)]; for (let k = 0; k < n; k++) { const t = k / n, f = (q: number) => .5 * (2 * b[q] + (c[q] - a[q]) * t + (2 * a[q] - 5 * b[q] + 4 * c[q] - d[q]) * t * t + (3 * b[q] - a[q] - 3 * c[q] + d[q]) * t * t * t); o.push([f(0), f(1)]); } } o.push(closed ? o[0] : p[m - 1]); return o;
+}
+const oval = (cx: number, cy: number, rx: number, ry: number): number[][] => Array.from({ length: 10 }, (_, k) => { const a = -k / 10 * TAU, y = sin(a) * ry; return [cx + cos(a) * rx - y * .22, cy + y]; });
+interface Stroke { p: number[][]; right?: boolean; ring?: boolean; hard?: boolean }
+const WORD: Stroke[] = [
+  { p: [[345, 240], [450, 224], [545, 207], [597, 238], [604, 295], [575, 348], [515, 376], [425, 388]] }, { p: [[425, 388], [540, 392], [602, 430], [610, 495], [570, 570], [490, 615], [350, 636], [205, 652], [125, 690], [98, 748], [130, 803], [210, 822], [280, 790], [322, 725], [345, 636]] }, { p: [[424, 258], [385, 425], [345, 636]], hard: true },
+  { p: oval(800, 468, 92, 104), ring: true }, { p: [[948, 358], [918, 460], [890, 528], [935, 552], [1004, 552]] },
+  { p: [[1088, 306], [1046, 428]], hard: true }, { p: [[1088, 330], [1130, 356], [1190, 358], [1258, 346]] }, { p: [[1172, 358], [1128, 430], [1106, 495], [1130, 540], [1190, 545], [1286, 520]] },
+  { p: [[1388, 284], [1344, 410]], hard: true }, { p: [[1388, 306], [1430, 332], [1490, 334], [1556, 324]] }, { p: [[1472, 334], [1424, 408], [1402, 472], [1426, 516], [1486, 522], [1574, 498]] },
+  { p: oval(1762, 396, 104, 104), ring: true },
+  { p: [[100, 292], [98, 488]], right: true, hard: true }, { p: [[98, 488], [288, 296]], right: true, hard: true }, { p: [[288, 296], [266, 494]], right: true, hard: true }, { p: [[266, 494], [450, 292]], right: true, hard: true },
+  { p: [[646, 116], [482, 500]], right: true, hard: true }, { p: [[482, 500], [570, 506]], right: true, hard: true },
+  { p: oval(768, 414, 98, 102), right: true, ring: true }, { p: [[936, 332], [898, 420], [866, 494], [890, 520], [936, 526]], right: true },
+  { p: [[1122, 350], [1040, 542]], right: true, hard: true }, { p: [[1100, 410], [1160, 372], [1232, 356], [1282, 384], [1276, 445], [1238, 510], [1216, 556], [1250, 566], [1306, 566]], right: true },
+  { p: oval(1484, 496, 90, 100), right: true, ring: true }, { p: [[1756, 212], [1604, 560]], right: true, hard: true }, { p: [[1604, 560], [1630, 596], [1668, 610]], right: true },
+];
+const paths = (n: number): P2[][] => WORD.map(w => { const q = w.p.map(w.right ? R : L); if (!w.hard) return soft(q, n, w.ring); const o: P2[] = [], m = n < 3 ? 1 : 14; for (let i = 0; i < q.length - 1; i++) for (let k = 0; k < m; k++) o.push([q[i][0] + (q[i + 1][0] - q[i][0]) * k / m, q[i][1] + (q[i + 1][1] - q[i][1]) * k / m]); o.push(q[q.length - 1]); return o; });
+const away = (p: P2, a: P2, b: P2) => { const x = b[0] - a[0], y = b[1] - a[1], t = max(0, Math.min(1, ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / (x * x + y * y || 1))); return hypot(p[0] - a[0] - x * t, p[1] - a[1] - y * t); };
+function outline(W: P2[][], r: number, group: number[]): [P2, P2][] {
+  const all = W.map((w, i) => ({ w, g: group[i], b: [Math.min(...w.map(p => p[0])) - r, max(...w.map(p => p[0])) + r, Math.min(...w.map(p => p[1])) - r, max(...w.map(p => p[1])) + r] })), out: [P2, P2][] = [];
+  all.forEach(({ w, g }) => {
+    const near = all.filter(o => o.g === g), n = w.length, closed = hypot(w[0][0] - w[n - 1][0], w[0][1] - w[n - 1][1]) < 1e-6, nor = (i: number): P2 => { const a = w[closed ? (i - 1 + n - 1) % (n - 1) : max(0, i - 1)], b = w[closed ? (i + 1) % (n - 1) : Math.min(n - 1, i + 1)], l = hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[1] - a[1]) / l, -(b[0] - a[0]) / l]; }, side = (q: number): P2[] => w.map((p, i) => { const m = nor(i); return [p[0] + m[0] * r * q, p[1] + m[1] * r * q]; }), cap = (p: P2, m: P2): P2[] => Array.from({ length: 7 }, (_, k) => { const a = Math.atan2(m[1], m[0]) + (k + 1) / 8 * PI; return [p[0] + cos(a) * r, p[1] + sin(a) * r]; }), loops: P2[][] = closed ? [side(1), side(-1).reverse()] : [[...side(1), ...cap(w[n - 1], nor(n - 1)), ...side(-1).reverse(), ...cap(w[0], nor(0).map(v => -v) as P2)]];
+    const free = (p: P2) => near.every(o => p[0] < o.b[0] || p[0] > o.b[1] || p[1] < o.b[2] || p[1] > o.b[3] || o.w.every((a, i) => i === o.w.length - 1 || away(p, a, o.w[i + 1]) > r - .006));
+    for (const l of loops) { const ok = l.map(free); for (let i = 0; i < l.length; i++) { const j = (i + 1) % l.length; if (closed && j === 0) continue; if (ok[i] && ok[j] && hypot(l[i][0] - l[j][0], l[i][1] - l[j][1]) > 1e-4) out.push([l[i], l[j]]); } }
+  }); return out;
+}
+  const LETTER = [0, 0, 0, 1, 1, 2, 2, 2, 3, 3, 3, 4, 5, 5, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 9];
+const ribbon = (s: Shape, w: P2[], r: number, z: number, caps = true) => { for (let i = 0; i < w.length - 1; i++) { const a = w[i], b = w[i + 1], l = hypot(b[0] - a[0], b[1] - a[1]) || 1, u = (b[1] - a[1]) / l * r, v = -(b[0] - a[0]) / l * r; s.quad([a[0] + u, a[1] + v, z], [b[0] + u, b[1] + v, z], [b[0] - u, b[1] - v, z], [a[0] - u, a[1] - v, z]); if (caps) disc(s, b, r, z, 10); } if (caps) disc(s, w[0], r, z, 10); };
+const disc = (s: Shape, p: P2, r: number, z: number, n: number) => { const i = s.n; s.vert(p[0], p[1], z, 0, 0, 1, 0, 0); for (let k = 0; k <= n; k++) { const a = k / n * TAU; s.vert(p[0] + cos(a) * r, p[1] + sin(a) * r, z, 0, 0, 1, 0, 0); } for (let k = 0; k < n; k++) s.face(i, i + 1 + k, i + 2 + k); };
+export function word(s: Shape) {
+  if (s.lod) { const W = paths(s.lod > 1 ? 1 : 2); s.paint(FACE); W.forEach((w, i) => ribbon(s, w, s.lod > 1 ? .22 : .17, .56 + i * .002, false)); if (s.lod < 2) { s.paint(TRAY); W.forEach(w => ribbon(s, w, .24, .5, false)); for (const [a, b] of outline(W, .33, LETTER)) { s.paint(GREEN[0]); s.bar([a[0], a[1], .34], [b[0], b[1], .34], .05); s.paint(GREEN[1]); s.bar([a[0], a[1], .38], [b[0], b[1], .38], .025); } s.paint(RED[1]); W.forEach((w, i) => ribbon(s, w, .025, .62 + i * .002, false)); } return; }
+  const W = paths(5), Z = .3, D = .6;
+  s.paint(TRAY); for (const [a, b] of outline(W, .235, LETTER)) { s.quad([a[0], a[1], Z], [b[0], b[1], Z], [b[0], b[1], D], [a[0], a[1], D]); s.quad([b[0], b[1], Z], [a[0], a[1], Z], [a[0], a[1], D], [b[0], b[1], D]); s.rod([a[0], a[1], D], [b[0], b[1], D], .02, 4); } W.forEach((w, i) => ribbon(s, w, .232, D - .1 + (i % 5) * .002)); s.paint(FACE); W.forEach((w, i) => ribbon(s, w, .2, D - .085 + (i % 5) * .002));
+  W.forEach((w, i) => w.forEach((p, k) => { if (rnd(k, i + 60) < .72) return; const a = rnd(k, i) * TAU, q = .17 * rnd(k, i + 9); s.paint({ c: rnd(k, i + 3) > .5 ? 0x6b5442 : 0x8d7a66, rough: .85 }); disc(s, [p[0] + cos(a) * q, p[1] + sin(a) * q], .012 + .025 * rnd(k, i + 5), D - .073, 6); }));
+  const run = (r: number, p: Neon, z: number, t: number) => { const o = outline(W, r, LETTER); for (const [a, b] of o) glass(s, [a[0], a[1], z], [b[0], b[1], z], t, p); return o; };
+  run(.155, RED, D + .0, .03); run(.05, CREAM, D - .01, .024); const g = run(.36, GREEN, .5, .036); s.paint(CLIP); let k = 0; for (const [a, b] of g) if (k++ % 5 === 0) { const l = hypot(b[0] - a[0], b[1] - a[1]), nx = (b[1] - a[1]) / l, ny = -(b[0] - a[0]) / l; s.rod([a[0], a[1], .5], [a[0] - nx * .14, a[1] - ny * .14, .44], .013, 4); s.rod([a[0], a[1], .47], [a[0] + nx * .02, a[1] + ny * .02, .56], .012, 4); }
+  s.paint(TRAY); for (const [x, y] of [[235, 215], [420, 205], [600, 190], [790, 200], [960, 222]] as P2[]) { const p = at(x, y), q = at(x + 175, y + (x > 700 ? 12 : -6)); s.bar([p[0], p[1], .24], [q[0], q[1], .24], .05); s.bar([p[0], p[1], 0], [p[0], p[1], .3], .06); s.bar([q[0], q[1], 0], [q[0], q[1], .3], .06); }
+}
+let near: P2[][] | undefined;
+export function wash(x: number, y: number): [red: number, green: number] {
+  near ??= paths(2); let d = 9; for (const w of near) for (let i = 0; i < w.length - 1; i++) d = Math.min(d, away([x, y], w[i], w[i + 1])); let r = 9; for (const [X, Y, , , FX, FY] of BIG) r = Math.min(r, away([x, y], at(X + (FX! - X) * .25, Y + (FY! - Y) * .25), at(FX!, FY!))); return [Math.exp(-r * 1.6), Math.exp(-max(0, d - .3) * 2.1)];
+}
+const star = (r: number, a0: number, k = .41): P2[] => Array.from({ length: 10 }, (_, i) => { const a = PI / 2 + a0 + i / 10 * TAU, q = i % 2 ? r * k : r; return [cos(a) * q, sin(a) * q]; });
+const BIG: [number, number, number, number, number?, number?][] = [[180, 60, 0, -.12, 425, 118], [435, 45, 1, .1, 604, 128], [635, 60, 0, -.1, 634, 140], [843, 38, 1, .1, 666, 128], [1098, 43, 0, .1, 838, 118], [62, 238, 1, .08, 205, 222], [1238, 215, 1, -.18, 1095, 203], [190, 386, 0, -.16, 436, 303], [413, 401, 1, .08, 591, 308], [630, 391, 0, .04, 628, 308], [850, 398, 1, -.04, 676, 305], [1072, 368, 0, -.14, 808, 303]];
+const SMALL: [number, number, string][] = [[80, 50, 'r'], [110, 95, 'm'], [38, 115, 'b'], [95, 160, 'g'], [205, 158, 'b'], [342, 47, 'g'], [560, 33, 'b'], [728, 32, 'r'], [940, 40, 'g'], [1212, 55, 'm'], [1162, 130, 'b'], [1266, 130, 'r'], [1210, 292, 'm'], [152, 280, 'r'], [72, 312, 'm'], [125, 335, 'b'], [30, 365, 'r'], [90, 405, 'g'], [335, 400, 'b'], [555, 395, 'r'], [723, 395, 'g'], [943, 385, 'm'], [1160, 382, 'b'], [1232, 395, 'r']];
+const HUE: Record<string, [number, Neon]> = { r: [0xa8474a, neon(0xd6ccca, 0xff0818, .55)], m: [0x94485a, neon(0xd8ccd0, 0xff1060, .6)], b: [0x5a86c0, neon(0xccd2dc, 0x1850ff)], g: [0x4f9a7c, neon(0xccd8d0, 0x08e048)] };
+function plate(s: Shape, o: P2[], z0: number, z1: number) { const i = s.n; s.vert(0, 0, z1, 0, 0, 1, 0, 0); for (const p of o) s.vert(p[0], p[1], z1, 0, 0, 1, p[0], p[1]); o.forEach((_, k) => s.face(i, i + 1 + k, i + 1 + (k + 1) % o.length)); if (s.lod > 1) return; o.forEach((a, k) => { const b = o[(k + 1) % o.length]; s.quad([...a, z0], [...b, z0], [...b, z1], [...a, z1]); if (!s.lod) s.quad([...b, z0], [...a, z0], [...a, z0 + .02], [...b, z0 + .02]); }); }
+const turns = (p: Neon, ph: number): Neon => [p[0], { ...p[1], win: [ph, 0] }];
+const ring = (s: Shape, o: P2[], z: number, t: number, p: Neon) => o.forEach((a, k) => { const b = o[(k + 1) % o.length]; if (s.lod) { s.paint(p[0]); s.bar([...a, z], [...b, z], t * 3); s.paint(p[1]); s.bar([...a, z + t * 1.6], [...b, z + t * 1.6], t * 1.5); } else glass(s, [...a, z], [...b, z], t, p); });
+function face(s: Shape, R: number, turn: number, blue: boolean, z: number, n: number) {
+  const c = blue ? 0x7b9db2 : 0xcfd0cc, B: [number, Paint][] = [[.02, faded(c, blue ? .42 : .38, .7)], [.55, faded(shade(c, .97), blue ? .42 : .42, .7)], [1, faded(shade(c, blue ? .72 : .84, .82, blue ? .86 : .8), blue ? .7 : .55, .7)]];
+  for (let q = 0; q < 2; q++) { const o = star(R * B[q][0], turn), p = star(R * B[q + 1][0], turn); o.forEach((_, k) => { const j = (k + 1) % 10; wash4(s, [[...o[k], z], [...p[k], z], [...p[j], z], [...o[j], z]], [B[q][1], B[q + 1][1], B[q + 1][1], B[q][1]]); }); }
+  const e = star(R * .74, turn), i = star(R * .9, turn); for (let k = 0; k < 10; k++) { const p = k % 2 ? i[k] : e[k], rust = .1 + .2 * rnd(k, n); s.paint({ c: 0x4a372b, rough: .9 }); disc(s, p, .017, z + .003, 7); const w = .012 + .014 * rnd(k, n + 3), r0 = blend(c, 0x7a5236, .75), y = p[1] - rust; if (k % 2 === 0) wash4(s, [[p[0] - w * .4, y, z + .002], [p[0] + w * .4, y, z + .002], [p[0] + w, p[1], z + .002], [p[0] - w, p[1], z + .002]], [faded(c, .4, .7), faded(c, .4, .7), faded(r0, .3, .8), faded(r0, .3, .8)]); }
+}
+const phase = (x: number) => .01 + (x / 1300 * 3) % 1 * .98;
+export function halos(): Glow[] {
+  const out: Glow[] = []; paths(2).forEach((w, i) => w.forEach((p, k) => { if ((k + i) % 2 === 0) out.push([p[0], p[1], .7, .75, k % 4 ? 0xff2018 : 0x20e050, .5, 0]); }));
+  for (const [x, y, , , fx, fy] of BIG) { const [X, Y] = at(x, y), [FX, FY] = at(fx!, fy!); out.push([X, Y, .7, 1.9, 0x3a70ff, .8, phase(x)]); for (const t of [.3, .65]) out.push([FX + (X - FX) * t, FY + (Y - FY) * t, .5, 1.1, t < .5 ? 0xff3008 : 0xffa010, .7, 0]); }
+  for (const [x, y, c] of SMALL) { const [X, Y] = at(x, y); out.push([X, Y, .4, .8, c === 'r' ? 0xff0818 : c === 'm' ? 0xff1060 : c === 'b' ? 0x1850ff : 0x08e048, .6, phase(x)]); }
+  return out;
+}
+export function stars(s: Shape) {
+  BIG.forEach(([x, y, b, turn, fx, fy], n) => {
+    const [X, Y] = at(x, y), R = 1.12, blue = !!b, F = .56; s.at(X, Y, 0, () => {
+      const o = star(R, turn); if (s.lod > 1) { s.paint(faded(blue ? 0x86a3b2 : 0xc9c6be, .6)); plate(s, o, .3, .5); return; }
+      face(s, R, turn, blue, F, n); s.paint({ c: blue ? 0x6d8896 : 0xaaa69c, rough: .7, rain: .8, soot: .35 }); o.forEach((a, k) => { const c = o[(k + 1) % 10]; s.quad([...a, F - .2], [...c, F - .2], [...c, F], [...a, F]); if (!s.lod) s.quad([...c, F - .2], [...a, F - .2], [0, 0, F - .2], [0, 0, F - .2]); });
+      const ph = phase(x); ring(s, star(R * 1.09, turn), F - .02, .036, turns(BLUE, ph)); if (s.lod) return; ring(s, star(R * .83, turn), F + .06, .027, turns(blue ? BLUE : WHITE, ph)); s.paint({ c: 0x77685a, rough: .8 }); o.forEach((a, k) => { const c = o[(k + 1) % 10]; s.rod([...a, F], [...c, F], .009, 4); });
+      s.paint(TRAY); for (let k = 1; k < 10; k += 2) s.bar([o[k][0] * .8, o[k][1] * .8, 0], [o[k][0] * .8, o[k][1] * .8, F - .19], .045); s.paint(CLIP); o.forEach(p => { s.rod([p[0] * .83, p[1] * .83, F], [p[0] * .83, p[1] * .83, F + .06], .012, 4); s.rod([p[0], p[1], F - .05], [p[0] * 1.08, p[1] * 1.08, F - .03], .011, 4); });
+    });
+    if (!fx || !fy || s.lod > 1) return; const [FX, FY] = at(fx, fy), l = hypot(X - FX, Y - FY), u: P2 = [(X - FX) / l, (Y - FY) / l], reach = l - .1;
+    const E: [P2, P2, number][] = []; for (let k = 0; k < 5; k++) { if (s.lod && k % 2) continue; const q = (k - 2) / 2 * .98, m = reach - (k === 2 ? .55 : 0), e: P2 = [FX + u[0] * m - u[1] * q, FY + u[1] * m + u[0] * q], b: P2 = [FX - u[1] * q * .07, FY + u[0] * q * .07], z = .3 + (k % 2) * .05, p = [RED, AMBER, YELLOW, AMBER, n % 2 ? RED : YELLOW][k]; E.push([b, e, z]); if (s.lod) { s.paint(p[0]); s.bar([...b, z], [...e, z], .05); s.paint(p[1]); s.bar([...b, z + .04], [...e, z + .04], .03); continue; } glass(s, [...b, z], [...e, z], .038, p); s.paint(WIRE); s.rod([b[0], b[1], z - .11], [e[0], e[1], z - .11], .008, 4); }
+    if (!s.lod) for (const t of [.12, .4, .68, .95]) { const P = E.map(([b, e, z]): [number, number, number] => [b[0] + (e[0] - b[0]) * t, b[1] + (e[1] - b[1]) * t, z]); P.forEach((p, k) => { s.paint(CLIP); s.rod([p[0], p[1], p[2] - .11], p, .012, 4); if (k === 0 || k === 4) { s.paint(WIRE); s.rod([p[0], p[1], 0], [p[0], p[1], p[2] - .1], .011, 4); } if (k) { s.paint(WIRE); s.rod([P[k - 1][0], P[k - 1][1], P[k - 1][2] - .11], [p[0], p[1], p[2] - .11], .008, 4); } }); }
+  });
+  if (s.lod < 2) SMALL.forEach(([x, y, c], n) => { const [X, Y] = at(x, y), [day, night] = HUE[c]; s.at(X, Y, 0, () => { const t = (n * 1.7 % 1 - .5) * .5; if (!s.lod) { s.paint(faded(shade(day, .9 + .15 * rnd(n, 2)), .3, .65)); plate(s, star(.32, t), .16, .26); } ring(s, star(s.lod ? .32 : .3, t), .29, .024, turns(night, phase(x))); if (!s.lod) { s.paint(TRAY); s.bar([0, 0, 0], [0, 0, .17], .05); s.paint({ c: 0x232323, rough: .8 }); s.rod([0, -.12, .15], [.03 * (n % 3 - 1), -.42 - .2 * rnd(n, 4), .02], .008, 4); } }); });
+}

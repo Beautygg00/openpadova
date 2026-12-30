@@ -1,0 +1,1618 @@
+[
+ {
+  "for": "city",
+  "name": "OpenStreetMap (Padova)",
+  "by": "OpenStreetMap contributors",
+  "url": "https://www.openstreetmap.org/copyright",
+  "licence": "ODbL 1.0",
+  "changed": "strade, edifici, acque, alberi, portici e luoghi di Padova ritagliati e convertiti nel formato del gioco"
+ },
+ {
+  "for": "city",
+  "name": "Appunti su altezze, colori, portici e statue di Padova",
+  "by": "SS80 Racing",
+  "url": "",
+  "licence": "lavoro originale",
+  "changed": "uniti ai dati di OpenStreetMap"
+ },
+ {
+  "for": "prato",
+  "name": "Monumenti, palazzi, portici e statue di Padova",
+  "by": "Padova in bici",
+  "url": "",
+  "licence": "lavoro originale",
+  "changed": "modellati via codice"
+ },
+ {
+  "for": "journey",
+  "name": "Tavole di caricamento, carta e campane del titolo",
+  "by": "Padova in bici",
+  "url": "",
+  "licence": "lavoro originale",
+  "changed": "disegnate dai modelli del gioco; campane sintetizzate"
+ },
+ {
+  "for": "far",
+  "name": "OpenStreetMap",
+  "by": "OpenStreetMap contributors, extract by BBBike",
+  "url": "https://www.openstreetmap.org/copyright",
+  "licence": "ODbL 1.0",
+  "changed": "streets, water, buildings, parks and street furniture cut into tiles; street widths estimated"
+ },
+ {
+  "for": "far",
+  "name": "Terrain tiles",
+  "by": "Mapzen and others",
+  "url": "https://registry.opendata.aws/terrain-tiles/",
+  "licence": "open data",
+  "changed": "hills beyond the city, resampled"
+ },
+ {
+  "for": "engine",
+  "name": "three.js",
+  "by": "three.js authors",
+  "url": "https://threejs.org",
+  "licence": "MIT"
+ },
+ {
+  "for": "engine",
+  "name": "earcut",
+  "by": "Mapbox",
+  "url": "https://github.com/mapbox/earcut",
+  "licence": "ISC"
+ },
+ {
+  "for": "far",
+  "name": "OpenStreetMap (named places)",
+  "by": "OpenStreetMap contributors",
+  "url": "https://www.openstreetmap.org/copyright",
+  "licence": "ODbL 1.0",
+  "changed": "2,600 parks, museums, schools, stations and buildings for the search on the map"
+ },
+ {
+  "for": "bridges",
+  "name": "Concrete044A",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Concrete044A",
+  "licence": "CC0 1.0",
+  "changed": "normal and brightness packed into one picture"
+ },
+ {
+  "for": "bridges",
+  "name": "Asphalt012",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Asphalt012",
+  "licence": "CC0 1.0",
+  "changed": "normal and brightness packed into one picture, 512 px"
+ },
+ {
+  "for": "ground",
+  "name": "Asphalt031",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Asphalt031",
+  "licence": "CC0 1.0",
+  "changed": "streets, concrete roads, courts: resized, evened out, height and slope packed in one picture"
+ },
+ {
+  "for": "ground",
+  "name": "Concrete034",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Concrete034",
+  "licence": "CC0 1.0",
+  "changed": "pavement: resized, evened out, height and slope packed in one picture"
+ },
+ {
+  "for": "ground",
+  "name": "Grass004",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Grass004",
+  "licence": "CC0 1.0",
+  "changed": "lawn, dry grass, turf: resized, evened out, height and slope packed in one picture"
+ },
+ {
+  "for": "ground",
+  "name": "Ground023",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Ground023",
+  "licence": "CC0 1.0",
+  "changed": "earth, leaves and needles: resized, evened out, height and slope packed in one picture"
+ },
+ {
+  "for": "ground",
+  "name": "Ground054",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Ground054",
+  "licence": "CC0 1.0",
+  "changed": "sand: resized, evened out, height and slope packed in one picture"
+ },
+ {
+  "for": "ground",
+  "name": "Ground079S",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Ground079S",
+  "licence": "CC0 1.0",
+  "changed": "tan gravel paths: resized, evened out, height and slope packed in one picture"
+ },
+ {
+  "for": "ground",
+  "name": "PavingStones070",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/PavingStones070",
+  "licence": "CC0 1.0",
+  "changed": "stone setts: resized, evened out, height and slope packed in one picture"
+ },
+ {
+  "for": "ground",
+  "name": "Planks023A",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Planks023A",
+  "licence": "CC0 1.0",
+  "changed": "grain of the pier planks: resized, evened out, height and slope packed in one picture"
+ },
+ {
+  "for": "blocks",
+  "name": "Plaster001",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Plaster001",
+  "licence": "CC0 1.0",
+  "changed": "resized, brightness, height and normal packed into one grey WebP sheet"
+ },
+ {
+  "for": "blocks",
+  "name": "Bricks085",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Bricks085",
+  "licence": "CC0 1.0",
+  "changed": "resized, brightness, height and normal packed into one grey WebP sheet"
+ },
+ {
+  "for": "blocks",
+  "name": "Concrete034",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Concrete034",
+  "licence": "CC0 1.0",
+  "changed": "resized, brightness, height and normal packed into one grey WebP sheet"
+ },
+ {
+  "for": "blocks",
+  "name": "Granite002A",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Granite002A",
+  "licence": "CC0 1.0",
+  "changed": "resized, brightness, height and normal packed into one grey WebP sheet"
+ },
+ {
+  "for": "blocks",
+  "name": "Gravel041",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Gravel041",
+  "licence": "CC0 1.0",
+  "changed": "resized, brightness, height and normal packed into one grey WebP sheet"
+ },
+ {
+  "for": "furniture",
+  "name": "Overpass (letters on signs)",
+  "by": "The Overpass Project Authors / Red Hat",
+  "url": "https://github.com/RedHatOfficial/Overpass",
+  "licence": "SIL OFL 1.1",
+  "changed": "capitals and digits drawn into a distance-field atlas and onto our own sign pictures"
+ },
+ {
+  "for": "far",
+  "name": "WorldCover 2021 v200",
+  "by": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+  "url": "https://esa-worldcover.org",
+  "licence": "CC BY 4.0",
+  "changed": "land cover painted into the map of the bay and the city; woods for the far trees"
+ },
+ {
+  "for": "trees",
+  "name": "LeafSet 002, 003, 007, 010, 019, 021, 022, 028, 029, 030",
+  "by": "ambientCG (Lennart Demes)",
+  "url": "https://ambientcg.com/list?type=atlas&q=leafset",
+  "licence": "CC0 1.0",
+  "changed": "single leaves cut out, recoloured and laid together into twigs"
+ },
+ {
+  "for": "trees",
+  "name": "Bark 001, 003, 004, 005, 007, 009, 010, 011, 012, 014, 015",
+  "by": "ambientCG (Lennart Demes)",
+  "url": "https://ambientcg.com/list?type=material&q=bark",
+  "licence": "CC0 1.0",
+  "changed": "recoloured, turned, mixed with drawn patterns, 512 px"
+ },
+ {
+  "for": "shops",
+  "name": "Abril Fatface",
+  "by": "Veronika Burian, José Scaglione (TypeTogether)",
+  "url": "https://fonts.google.com/specimen/Abril+Fatface",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "the letters on the signs, drawn as distance fields in one picture"
+ },
+ {
+  "for": "shops",
+  "name": "Oleo Script",
+  "by": "Soytutype",
+  "url": "https://fonts.google.com/specimen/Oleo+Script",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "the letters on the signs, drawn as distance fields in one picture"
+ },
+ {
+  "for": "shops",
+  "name": "Montserrat",
+  "by": "The Montserrat Project Authors (Julieta Ulanovsky)",
+  "url": "https://fonts.google.com/specimen/Montserrat",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "the letters on the signs, drawn as distance fields in one picture"
+ },
+ {
+  "for": "shops",
+  "name": "Tilt Neon",
+  "by": "The Tilt Project Authors (Andy Clymer)",
+  "url": "https://fonts.google.com/specimen/Tilt+Neon",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "the letters on the signs, drawn as distance fields in one picture"
+ },
+ {
+  "for": "shops",
+  "name": "Pacifico",
+  "by": "The Pacifico Project Authors (Vernon Adams)",
+  "url": "https://fonts.google.com/specimen/Pacifico",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "the letters on the signs, drawn as distance fields in one picture"
+ },
+ {
+  "for": "shops",
+  "name": "Josefin Sans",
+  "by": "The Josefin Sans Project Authors (Santiago Orozco)",
+  "url": "https://fonts.google.com/specimen/Josefin+Sans",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "the letters on the signs, drawn as distance fields in one picture"
+ },
+ {
+  "for": "shops",
+  "name": "Limelight",
+  "by": "Nicole Fally, Sorkin Type Co",
+  "url": "https://fonts.google.com/specimen/Limelight",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "the letters on the signs, drawn as distance fields in one picture"
+ },
+ {
+  "for": "shops",
+  "name": "Rye",
+  "by": "Nicole Fally, Sorkin Type Co",
+  "url": "https://fonts.google.com/specimen/Rye",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "the letters on the signs, drawn as distance fields in one picture"
+ },
+ {
+  "for": "shops",
+  "name": "Shrikhand",
+  "by": "Jonny Pinhorn",
+  "url": "https://fonts.google.com/specimen/Shrikhand",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "the letters on the signs, drawn as distance fields in one picture"
+ },
+ {
+  "for": "shops",
+  "name": "Caveat Brush",
+  "by": "Pablo Impallari",
+  "url": "https://fonts.google.com/specimen/Caveat+Brush",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "the letters on the signs, drawn as distance fields in one picture"
+ },
+ {
+  "for": "shops",
+  "name": "Lilita One",
+  "by": "Juan Montoreano",
+  "url": "https://fonts.google.com/specimen/Lilita+One",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "the letters on the signs, drawn as distance fields in one picture"
+ },
+ {
+  "for": "shops",
+  "name": "Alfa Slab One",
+  "by": "The Alfa Slab One Project Authors (JM Solé)",
+  "url": "https://fonts.google.com/specimen/Alfa+Slab+One",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "the letters on the signs, drawn as distance fields in one picture"
+ },
+ {
+  "for": "shops",
+  "name": "Oswald",
+  "by": "The Oswald Project Authors (Vernon Adams)",
+  "url": "https://fonts.google.com/specimen/Oswald",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "the letters on the signs, drawn as distance fields in one picture"
+ },
+ {
+  "for": "shops",
+  "name": "Noto Serif TC",
+  "by": "Adobe, Google",
+  "url": "https://fonts.google.com/specimen/Noto+Serif+TC",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "the letters on the signs, drawn as distance fields in one picture"
+ },
+ {
+  "for": "shops",
+  "name": "WDXL Lubrifont TC",
+  "by": "The WDXL Lubrifont Project Authors (NightFurySL2001, Skr-ZERO)",
+  "url": "https://fonts.google.com/specimen/WDXL+Lubrifont+TC",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "the letters on the signs, drawn as distance fields in one picture"
+ },
+ {
+  "for": "shops",
+  "name": "PaintedPlaster017",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/PaintedPlaster017",
+  "licence": "CC0 1.0",
+  "changed": "made smaller, colour evened out so that it can be painted"
+ },
+ {
+  "for": "shops",
+  "name": "PaintedWood009C",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/PaintedWood009C",
+  "licence": "CC0 1.0",
+  "changed": "made smaller, colour evened out so that it can be painted"
+ },
+ {
+  "for": "shops",
+  "name": "WoodFloor064",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/WoodFloor064",
+  "licence": "CC0 1.0",
+  "changed": "made smaller, colour evened out so that it can be painted"
+ },
+ {
+  "for": "shops",
+  "name": "Tiles010",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Tiles010",
+  "licence": "CC0 1.0",
+  "changed": "made smaller, colour evened out so that it can be painted"
+ },
+ {
+  "for": "shops",
+  "name": "Tiles036",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Tiles036",
+  "licence": "CC0 1.0",
+  "changed": "made smaller, colour evened out so that it can be painted"
+ },
+ {
+  "for": "shops",
+  "name": "Tiles071",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Tiles071",
+  "licence": "CC0 1.0",
+  "changed": "made smaller, colour evened out so that it can be painted"
+ },
+ {
+  "for": "shops",
+  "name": "Terrazzo005",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Terrazzo005",
+  "licence": "CC0 1.0",
+  "changed": "made smaller, colour evened out so that it can be painted"
+ },
+ {
+  "for": "shops",
+  "name": "Marble006",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Marble006",
+  "licence": "CC0 1.0",
+  "changed": "made smaller, colour evened out so that it can be painted"
+ },
+ {
+  "for": "people",
+  "name": "Rocketbox avatars, dogs and motion clips",
+  "by": "Microsoft / Rocketbox Studios",
+  "url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "changed": "22 grown-ups, 4 children and 2 dogs thinned to three levels, clothes, hair and skin made recolourable, lettering removed, hats, helmets, scarves, aprons, bags and tools added, clips cut into loops, further movements made by hand on the same skeletons"
+ },
+ {
+  "for": "people",
+  "name": "Pigeon 3",
+  "by": "tomkranis",
+  "url": "https://sketchfab.com/3d-models/pigeon-3-4383b3f88d9646c7b2f336266eaad947",
+  "licence": "CC BY 4.0",
+  "changed": "thinned, new bones and movement"
+ },
+ {
+  "for": "people",
+  "name": "Seagull (standing)",
+  "by": "Bwinji Shamutete",
+  "url": "https://sketchfab.com/3d-models/seagull-dd79fddb754f47caa3145e7d184e3e58",
+  "licence": "CC BY 4.0",
+  "changed": "thinned, repainted, new bones and movement"
+ },
+ {
+  "for": "people",
+  "name": "Seagull (flying)",
+  "by": "Dayvable",
+  "url": "https://sketchfab.com/3d-models/seagull-dc42ffc81c86480e9e7f7752fa134174",
+  "licence": "CC BY 4.0",
+  "changed": "thinned, new bones and movement; reshaped and repainted for the flying pigeons and the parrots"
+ },
+ {
+  "for": "people",
+  "name": "Sealion!!!!",
+  "by": "Lizzy Koopa",
+  "url": "https://sketchfab.com/3d-models/sealion-0525b008eea34f7a895a9d20cb7dd59c",
+  "licence": "CC BY 4.0",
+  "changed": "only a coat painted on its shape is left in the picture of the people; no sea lion appears in the game"
+ },
+ {
+  "for": "sound",
+  "name": "Dogs barking",
+  "by": "Piotrek Zyla, radio aporee",
+  "url": "https://archive.org/details/aporee_53327_60933",
+  "licence": "public domain (Public Domain Mark 1.0)",
+  "changed": "cut, cleaned, mixed"
+ },
+ {
+  "for": "sound",
+  "name": "Dog barking at night",
+  "by": "Piotrek Zyla, radio aporee",
+  "url": "https://archive.org/details/aporee_54167_61923",
+  "licence": "public domain (Public Domain Mark 1.0)",
+  "changed": "cut, cleaned, mixed"
+ },
+ {
+  "for": "sound",
+  "name": "Angry seagulls at noon",
+  "by": "radio aporee ::: maps contributor",
+  "url": "https://archive.org/details/aporee_54263_62038",
+  "licence": "public domain (Public Domain Mark 1.0)",
+  "changed": "cut, cleaned, mixed"
+ },
+ {
+  "for": "cars",
+  "name": "Generic Electric sedan vector",
+  "by": "Antonis_zks",
+  "url": "https://sketchfab.com/3d-models/95f32d0d23bf4db48b1b28843385685f",
+  "licence": "CC BY 4.0",
+  "changed": "electric sedan; badges and plates removed, resized, repainted, simplified to four levels of detail"
+ },
+ {
+  "for": "rider",
+  "name": "FP Arms",
+  "by": "DJMaesen",
+  "url": "https://sketchfab.com/3d-models/8416c380544949bb9b224278819cbe6b",
+  "licence": "CC BY 4.0",
+  "changed": "gloves and forearms: posed round the grips, recoloured to tan leather and sage cloth, new sleeve seam, own bones"
+ },
+ {
+  "for": "rider",
+  "name": "Bomber Jacket",
+  "by": "cahendricks",
+  "url": "https://sketchfab.com/3d-models/92fa765da6504d2e8ee2c0fe3f41f7df",
+  "licence": "CC BY 4.0",
+  "changed": "posed, thinned, recoloured, forearms cut"
+ },
+ {
+  "for": "rider",
+  "name": "Male jeans",
+  "by": "assetfactory",
+  "url": "https://sketchfab.com/3d-models/42c9ae9b6b724735851cb72417c296c5",
+  "licence": "CC BY 4.0",
+  "changed": "posed, thinned, recoloured, top cut"
+ },
+ {
+  "for": "rider",
+  "name": "sneakers",
+  "by": "abazibiz",
+  "url": "https://sketchfab.com/3d-models/689c29ec3a8a4f44b32f616bcb97cfaa",
+  "licence": "CC BY 4.0",
+  "changed": "fitted, recoloured, brand marks removed"
+ },
+ {
+  "for": "rider",
+  "name": "Bicycle Hat",
+  "by": "MR.Sirapop",
+  "url": "https://sketchfab.com/3d-models/660183838e9f4a16b53043e639ad8609",
+  "licence": "CC BY 4.0",
+  "changed": "helmet: thinned, fitted, painted anew"
+ },
+ {
+  "for": "rider",
+  "name": "Male Body",
+  "by": "Alexander Antipov",
+  "url": "https://sketchfab.com/3d-models/15a422001834483c9750ce6117d59cc1",
+  "licence": "CC BY 4.0",
+  "changed": "head and neck only, thinned, painted anew"
+ },
+ {
+  "for": "rider",
+  "name": "Sunglasses_Free",
+  "by": "AlvaWong",
+  "url": "https://sketchfab.com/3d-models/deeb41e3f5f1480bb6f79f474c9f7ef5",
+  "licence": "CC BY 4.0",
+  "changed": "thinned, fitted, painted anew"
+ },
+ {
+  "for": "wheels",
+  "name": "City bicycle, road bicycle, electric bicycle and stand-up scooter",
+  "by": "Ride Around SF",
+  "licence": "own work"
+ },
+ {
+  "for": "sound",
+  "name": "Bus idling and departing, bus depot, Poznan",
+  "by": "Maciej Janasik, radio aporee",
+  "url": "https://archive.org/details/aporee_19056_22101",
+  "licence": "public domain (Public Domain Mark 1.0)",
+  "changed": "a few seconds cut out, filtered, closed to a loop"
+ },
+ {
+  "for": "sound",
+  "name": "Squeaky bus 90, Poznan",
+  "by": "Maciej Janasik, radio aporee",
+  "url": "https://archive.org/details/aporee_41247_47063",
+  "licence": "public domain (Public Domain Mark 1.0)",
+  "changed": "a few seconds cut out, filtered, closed to a loop"
+ },
+ {
+  "for": "sound",
+  "name": "Pigeon bastion, Barcelona",
+  "by": "Maciej Janasik, radio aporee",
+  "url": "https://archive.org/details/aporee_64613_74566",
+  "licence": "public domain (Public Domain Mark 1.0)",
+  "changed": "a few seconds cut out, filtered, closed to a loop"
+ },
+ {
+  "for": "sound",
+  "name": "The pigeons always come back to the same spots, Cordes-sur-Ciel",
+  "by": "kaoss012, radio aporee",
+  "url": "https://archive.org/details/aporee_68092_78849",
+  "licence": "public domain (Public Domain Mark 1.0)",
+  "changed": "a few seconds cut out, filtered, closed to a loop"
+ },
+ {
+  "for": "sound",
+  "name": "Bicycle bell 1",
+  "by": "Soundscape_Leuphana, Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Bicycle-bell-1.wav",
+  "licence": "CC0 1.0",
+  "changed": "a few seconds cut out, filtered, closed to a loop"
+ },
+ {
+  "for": "sound",
+  "name": "Rotating bicycle bell",
+  "by": "AntumDeluge, Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Rotating-bicycle-bell.wav",
+  "licence": "CC0 1.0",
+  "changed": "a few seconds cut out, filtered, closed to a loop"
+ },
+ {
+  "for": "sound",
+  "name": "Fast Steps on Concrete",
+  "by": "Joseph Sardin, BigSoundBank.com",
+  "url": "https://bigsoundbank.com/fast-steps-on-concrete-s1318.html",
+  "licence": "CC0 1.0",
+  "changed": "single steps cut out, filtered"
+ },
+ {
+  "for": "sound",
+  "name": "Fast Steps on Concrete (running)",
+  "by": "Joseph Sardin, BigSoundBank.com",
+  "url": "https://bigsoundbank.com/fast-steps-on-concrete-s1319.html",
+  "licence": "CC0 1.0",
+  "changed": "single steps cut out, filtered"
+ },
+ {
+  "for": "sound",
+  "name": "Footsteps, Shoe on Concrete",
+  "by": "Joseph Sardin, BigSoundBank.com",
+  "url": "https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html",
+  "licence": "CC0 1.0",
+  "changed": "single steps cut out, filtered"
+ },
+ {
+  "for": "sound",
+  "name": "Steps in the short grass",
+  "by": "Joseph Sardin, BigSoundBank.com",
+  "url": "https://bigsoundbank.com/steps-in-the-short-grass-s0854.html",
+  "licence": "CC0 1.0",
+  "changed": "single steps cut out, filtered"
+ },
+ {
+  "for": "sound",
+  "name": "Footsteps on Gravels #3",
+  "by": "Joseph Sardin, BigSoundBank.com",
+  "url": "https://bigsoundbank.com/footsteps-on-gravels-3-s3202.html",
+  "licence": "CC0 1.0",
+  "changed": "single steps cut out, filtered"
+ },
+ {
+  "for": "sound",
+  "name": "Feet in Leaves #1",
+  "by": "Joseph Sardin, BigSoundBank.com",
+  "url": "https://bigsoundbank.com/feet-in-leaves-s0137.html",
+  "licence": "CC0 1.0",
+  "changed": "single steps cut out, filtered"
+ },
+ {
+  "for": "sound",
+  "name": "Walk on Pontoon",
+  "by": "Joseph Sardin, BigSoundBank.com",
+  "url": "https://bigsoundbank.com/walk-on-pontoon-s1845.html",
+  "licence": "CC0 1.0",
+  "changed": "single steps cut out, filtered"
+ },
+ {
+  "for": "sound",
+  "name": "Synthetic Coat Rubbed",
+  "by": "Joseph Sardin, BigSoundBank.com",
+  "url": "https://bigsoundbank.com/synthetic-coat-rubbed-s1104.html",
+  "licence": "CC0 1.0",
+  "changed": "single steps cut out, filtered"
+ },
+ {
+  "for": "sound",
+  "name": "Breathless Man",
+  "by": "Joseph Sardin, BigSoundBank.com",
+  "url": "https://bigsoundbank.com/breathless-man-s1103.html",
+  "licence": "CC0 1.0",
+  "changed": "single steps cut out, filtered"
+ },
+ {
+  "for": "sound",
+  "name": "Fantozzi's Footsteps (Grass/Sand & Stone)",
+  "by": "Fantozzi, OpenGameArt",
+  "url": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+  "licence": "CC0 1.0",
+  "changed": "six steps on sand, filtered"
+ },
+ {
+  "for": "fuel",
+  "name": "Montserrat",
+  "by": "The Montserrat Project Authors (Julieta Ulanovsky)",
+  "url": "https://fonts.google.com/specimen/Montserrat",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "names, prices and labels, drawn into one picture"
+ },
+ {
+  "for": "fuel",
+  "name": "Oswald",
+  "by": "The Oswald Project Authors (Vernon Adams)",
+  "url": "https://fonts.google.com/specimen/Oswald",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "names, prices and labels, drawn into one picture"
+ },
+ {
+  "for": "fuel",
+  "name": "Lilita One",
+  "by": "Juan Montoreano",
+  "url": "https://fonts.google.com/specimen/Lilita+One",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "names, prices and labels, drawn into one picture"
+ },
+ {
+  "for": "fuel",
+  "name": "Josefin Sans",
+  "by": "The Josefin Sans Project Authors (Santiago Orozco)",
+  "url": "https://fonts.google.com/specimen/Josefin+Sans",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "names, prices and labels, drawn into one picture"
+ },
+ {
+  "for": "fuel",
+  "name": "Alfa Slab One",
+  "by": "The Alfa Slab One Project Authors (JM Solé)",
+  "url": "https://fonts.google.com/specimen/Alfa+Slab+One",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "names, prices and labels, drawn into one picture"
+ },
+ {
+  "for": "fuel",
+  "name": "Shrikhand",
+  "by": "Jonny Pinhorn",
+  "url": "https://fonts.google.com/specimen/Shrikhand",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "names, prices and labels, drawn into one picture"
+ },
+ {
+  "for": "fuel",
+  "name": "Pacifico",
+  "by": "The Pacifico Project Authors (Vernon Adams)",
+  "url": "https://fonts.google.com/specimen/Pacifico",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "names, prices and labels, drawn into one picture"
+ },
+ {
+  "for": "fuel",
+  "name": "League Gothic",
+  "by": "The League of Moveable Type",
+  "url": "https://github.com/google/fonts/tree/main/ofl/leaguegothic",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "names, prices and labels, drawn into one picture"
+ },
+ {
+  "for": "blocks",
+  "name": "OpenStreetMap (outlines, names, years and storeys of buildings downtown)",
+  "by": "OpenStreetMap contributors",
+  "url": "https://www.openstreetmap.org/copyright",
+  "licence": "ODbL 1.0",
+  "changed": "329 outlines and 868 places with a look set by hand or by rule"
+ },
+ {
+  "for": "shops",
+  "name": "OpenStreetMap (kinds, places and names of shops)",
+  "by": "OpenStreetMap contributors",
+  "url": "https://www.openstreetmap.org/copyright",
+  "licence": "ODbL 1.0",
+  "changed": "brought to the street wall of their building; names in our own lettering"
+ },
+ {
+  "for": "shops",
+  "name": "Overture Maps: places (names and kinds of shops)",
+  "by": "Overture Maps Foundation; data from Meta, Microsoft and Foursquare",
+  "url": "https://docs.overturemaps.org/attribution/",
+  "licence": "CDLA Permissive 2.0, Apache 2.0",
+  "changed": "used where the street map has no name or no shop, after a check that the business is still running"
+ },
+ {
+  "for": "yards",
+  "name": "Bricks076C",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Bricks076C",
+  "licence": "CC0 1.0",
+  "changed": "resized, tinted"
+ },
+ {
+  "for": "yards",
+  "name": "Bricks102",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Bricks102",
+  "licence": "CC0 1.0",
+  "changed": "resized, tinted"
+ },
+ {
+  "for": "yards",
+  "name": "Bricks097",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Bricks097",
+  "licence": "CC0 1.0",
+  "changed": "resized, tinted"
+ },
+ {
+  "for": "yards",
+  "name": "Bricks085",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Bricks085",
+  "licence": "CC0 1.0",
+  "changed": "resized, tinted"
+ },
+ {
+  "for": "yards",
+  "name": "Rocks025",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Rocks025",
+  "licence": "CC0 1.0",
+  "changed": "resized, tinted"
+ },
+ {
+  "for": "yards",
+  "name": "Concrete035",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Concrete035",
+  "licence": "CC0 1.0",
+  "changed": "resized, tinted"
+ },
+ {
+  "for": "yards",
+  "name": "PaintedPlaster014",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/PaintedPlaster014",
+  "licence": "CC0 1.0",
+  "changed": "resized, tinted"
+ },
+ {
+  "for": "yards",
+  "name": "CorrugatedSteel005",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/CorrugatedSteel005",
+  "licence": "CC0 1.0",
+  "changed": "resized, tinted"
+ },
+ {
+  "for": "yards",
+  "name": "Moss002",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Moss002",
+  "licence": "CC0 1.0",
+  "changed": "resized, tinted"
+ },
+ {
+  "for": "sound",
+  "name": "OpenStreetMap (pubs, Subway stations, weirs, rivers, bell towers)",
+  "by": "OpenStreetMap contributors",
+  "url": "https://www.openstreetmap.org/copyright",
+  "licence": "ODbL 1.0",
+  "changed": "points only"
+ },
+ {
+  "for": "sound",
+  "name": "Synthesised sounds of Glasgow (bicycle, weather, water, traffic, rail, bells, birds, pubs, guitar, pipes, sirens)",
+  "by": "Open Glasgow",
+  "licence": "CC BY 4.0"
+ },
+ {
+  "for": "motorway",
+  "name": "Traffic Signs Regulations and General Directions 2016",
+  "by": "UK Government (legislation.gov.uk)",
+  "url": "https://www.legislation.gov.uk/uksi/2016/362",
+  "licence": "OGL 3.0",
+  "changed": "motorway sign faces redrawn in our own lettering"
+ },
+ {
+  "for": "motorway",
+  "name": "OpenStreetMap: gantries, junction numbers, destinations, retaining walls, emergency phones",
+  "by": "OpenStreetMap contributors",
+  "url": "https://www.openstreetmap.org/copyright",
+  "licence": "ODbL 1.0",
+  "changed": "cut"
+ },
+ {
+  "for": "cars",
+  "name": "Black cabs, bin lorry, firms' lettering, number plates and road dirt",
+  "by": "Open Glasgow",
+  "licence": "CC BY 4.0",
+  "changed": "built by script; names and marks of the firms drawn anew for likeness, no artwork copied"
+ },
+ {
+  "for": "trees",
+  "name": "LeafSet 002, 003, 021, 022, 028, 029, 030 (Glasgow)",
+  "by": "ambientCG (Lennart Demes)",
+  "url": "https://ambientcg.com/list?type=atlas&q=leafset",
+  "licence": "CC0 1.0",
+  "changed": "single leaves cut out, recoloured and laid together: beech leaves, ivy, bramble, litter, summer leaves"
+ },
+ {
+  "for": "trees",
+  "name": "Bark 001, 002, 004, 005, 009 (Glasgow)",
+  "by": "ambientCG (Lennart Demes)",
+  "url": "https://ambientcg.com/list?type=material&q=bark",
+  "licence": "CC0 1.0",
+  "changed": "recoloured, mixed with drawn lichen and lenticels, 512 px"
+ },
+ {
+  "for": "trees",
+  "name": "Sakura Bark, Bark Willow 02, Japanese Sycamore, Chinese Cedar Bark",
+  "by": "Charlotte Baglioni (Poly Haven)",
+  "url": "https://polyhaven.com/textures/bark",
+  "licence": "CC0 1.0",
+  "changed": "recoloured for cherry, birch, willow, sycamore and yew, 512 px"
+ },
+ {
+  "for": "trees",
+  "name": "Pine Bark",
+  "by": "Dimitrios Savva (Poly Haven)",
+  "url": "https://polyhaven.com/a/pine_bark",
+  "licence": "CC0 1.0",
+  "changed": "recoloured for Scots pine, 512 px"
+ },
+ {
+  "for": "trees",
+  "name": "Tree Bark 03",
+  "by": "Rob Tuytel (Poly Haven)",
+  "url": "https://polyhaven.com/a/tree_bark_03",
+  "licence": "CC0 1.0",
+  "changed": "recoloured for ash, 512 px"
+ },
+ {
+  "for": "far",
+  "name": "LiDAR for Scotland, Phase 5",
+  "by": "Scottish Government",
+  "url": "https://remotesensingdata.gov.scot",
+  "licence": "OGL v3",
+  "changed": "ground and surface heights at 1 m, bridges taken out of the ground, streets evened, resampled to 4 m"
+ },
+ {
+  "for": "far",
+  "name": "OS OpenMap Local",
+  "by": "Ordnance Survey. Contains OS data, Crown copyright and database right 2026",
+  "url": "https://osdatahub.os.uk/downloads/open/OpenMapLocal",
+  "licence": "OGL v3",
+  "changed": "outline of tidal water, docks and buildings compared and combined with the map"
+ },
+ {
+  "for": "far",
+  "name": "OSTN15 grid shift",
+  "by": "Ordnance Survey, packed by PROJ",
+  "url": "https://cdn.proj.org",
+  "licence": "BSD 2-Clause",
+  "changed": "used to turn National Grid positions into longitude and latitude"
+ },
+ {
+  "for": "furniture",
+  "name": "Traffic Signs Regulations and General Directions 2016 (sign shapes and colours)",
+  "by": "UK Government",
+  "url": "https://www.legislation.gov.uk/uksi/2016/362",
+  "licence": "OGL v3.0",
+  "changed": "redrawn by us"
+ },
+ {
+  "for": "furniture",
+  "name": "Makers data sheets for BS EN 13422 road cones (dimensions only)",
+  "by": "various makers",
+  "url": "https://www.lasertools.co.uk/pis/9013_PIS.pdf",
+  "licence": "facts only",
+  "changed": "height and base size; model and paint are ours"
+ },
+ {
+  "for": "landmarks",
+  "name": "Concrete040",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Concrete040",
+  "licence": "CC0 1.0",
+  "changed": "slopes and light and dark only, 1024 pixels"
+ },
+ {
+  "for": "landmarks",
+  "name": "Concrete044D",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Concrete044D",
+  "licence": "CC0 1.0",
+  "changed": "slopes and light and dark only, 1024 pixels"
+ },
+ {
+  "for": "landmarks",
+  "name": "Rock062",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Rock062",
+  "licence": "CC0 1.0",
+  "changed": "slopes and light and dark only, 1024 pixels"
+ },
+ {
+  "for": "landmarks",
+  "name": "Rock020",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Rock020",
+  "licence": "CC0 1.0",
+  "changed": "slopes and light and dark only, 1024 pixels"
+ },
+ {
+  "for": "landmarks",
+  "name": "Granite001B",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Granite001B",
+  "licence": "CC0 1.0",
+  "changed": "slopes and light and dark only, 1024 pixels"
+ },
+ {
+  "for": "landmarks",
+  "name": "Metal058C",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com/a/Metal058C",
+  "licence": "CC0 1.0",
+  "changed": "slopes and light and dark only, 1024 pixels"
+ },
+ {
+  "for": "far",
+  "name": "Listed buildings of Scotland (which houses are listed)",
+  "by": "Contains Historic Environment Scotland and OS data, Historic Environment Scotland and Crown Copyright and database right 2026",
+  "url": "https://portal.historicenvironment.scot",
+  "licence": "OGL v3",
+  "changed": "category matched to outlines; age and stone of houses noted in our own words"
+ },
+ {
+  "for": "tenements",
+  "name": "sandstone_cracks, mossy_sandstone, old_stone_wall, roof_slates_03",
+  "by": "Poly Haven",
+  "url": "https://polyhaven.com/textures",
+  "licence": "CC0 1.0",
+  "changed": "flattened, made to tile"
+ },
+ {
+  "for": "tenements",
+  "name": "PaintedWood006A, Concrete012, Bricks097, Moss002, Plaster003, Rock061",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com",
+  "licence": "CC0 1.0",
+  "changed": "flattened, made to tile"
+ },
+ {
+  "for": "blocks",
+  "name": "Bricks097, Bricks102",
+  "by": "ambientCG",
+  "url": "https://ambientcg.com",
+  "licence": "CC0 1.0",
+  "changed": "turned into grey height sheets for brick and rubble walls"
+ },
+ {
+  "for": "blocks",
+  "name": "Alfa Slab One, Archivo Black, Bebas Neue, Cinzel Decorative, Rozha One",
+  "by": "their authors, by way of Google Fonts",
+  "url": "https://fonts.google.com",
+  "licence": "SIL OFL 1.1",
+  "changed": "invented names set as painted and carved signs"
+ },
+ {
+  "for": "ground",
+  "name": "Overpass (words on the road)",
+  "by": "The Overpass Project Authors / Red Hat",
+  "url": "https://github.com/RedHatOfficial/Overpass",
+  "licence": "SIL OFL 1.1",
+  "changed": "capitals stretched and painted into the sheet of road markings and iron covers"
+ },
+ {
+  "for": "landmarks",
+  "name": "George Square: Geograph 7492248, 7765363, 7765382, 7765395, 7875622, 7875657, 8414580, 8414595, 8414634, 8461495, 8462067, 8462070",
+  "by": "Thomas Nugent, Richard Sutcliffe, David England, Armstrong (which took which: see each Geograph page)",
+  "licence": "CC BY-SA 2.0",
+  "changed": "photographs looked at only; no pixel is in the game",
+  "url": "https://www.geograph.org.uk"
+ },
+ {
+  "for": "landmarks",
+  "name": "George Square: Wikimedia Commons copies of Geograph 104358, 252164, 513696, 1057206, 1534186, 2469968, 2470023, 4240736, 6197519, 6197728, 6243549, 6243551",
+  "by": "their photographers, named on the page of each picture",
+  "licence": "CC BY-SA 2.0",
+  "changed": "photographs looked at only; no pixel is in the game"
+ },
+ {
+  "for": "landmarks",
+  "name": "George Square, Commons: \"George Square, Statue Of Sir Robert Peel\", \"... William Ewart Gladstone 01\" and \"02\", \"... Thomas Graham, Glasgow\", \"... Thomas Graham\"",
+  "by": "their photographers, named on the page of each picture",
+  "licence": "CC BY-SA 4.0",
+  "changed": "photographs looked at only; no pixel is in the game"
+ },
+ {
+  "for": "landmarks",
+  "name": "George Square, Commons: \"... Thomas Campbell\", \"Gladstone statue, Glasgow - DSC06142\"",
+  "by": "their photographers, named on the page of each picture",
+  "licence": "CC BY-SA 3.0",
+  "changed": "photographs looked at only; no pixel is in the game"
+ },
+ {
+  "for": "landmarks",
+  "name": "George Square, Commons: \"Glasgow - May 2015 (6)\"",
+  "by": "their photographers, named on the page of each picture",
+  "licence": "CC BY 2.0",
+  "changed": "photographs looked at only; no pixel is in the game"
+ },
+ {
+  "for": "landmarks",
+  "name": "George Square, Commons categories Scott Monument, Cenotaph, Albert, Clyde, Moore, Oswald, Watt",
+  "by": "their photographers, named on the page of each picture",
+  "licence": "Creative Commons, as stated on the page of each picture",
+  "changed": "photographs looked at only; no pixel is in the game"
+ },
+ {
+  "for": "landmarks",
+  "name": "GoMA, Commons: front and three-quarter view, 27 June 2018",
+  "by": "BrainiacBlink",
+  "licence": "CC BY-SA 4.0",
+  "changed": "photographs looked at only; no pixel is in the game"
+ },
+ {
+  "for": "landmarks",
+  "name": "GoMA, Commons: photograph of 17 May 2024",
+  "by": "Gillfoto",
+  "licence": "CC BY-SA 4.0",
+  "changed": "photographs looked at only; no pixel is in the game"
+ },
+ {
+  "for": "landmarks",
+  "name": "GoMA, Commons: Royal Bank front and arch, 2026",
+  "by": "Crowsus",
+  "licence": "CC BY-SA 4.0",
+  "changed": "photographs looked at only; no pixel is in the game"
+ },
+ {
+  "for": "landmarks",
+  "name": "GoMA, Commons: the Duke with stacked cones and gull, 2 July 2025",
+  "by": "Zeete",
+  "licence": "CC BY-SA 4.0",
+  "changed": "photographs looked at only; no pixel is in the game"
+ },
+ {
+  "for": "landmarks",
+  "name": "GoMA: Geograph 4281624, Christmas lighting, 2014",
+  "by": "William Starkey",
+  "licence": "CC BY-SA 2.0",
+  "changed": "photographs looked at only; no pixel is in the game",
+  "url": "https://www.geograph.org.uk/photo/4281624"
+ },
+ {
+  "for": "landmarks",
+  "name": "GoMA: Geograph 6256087, 2019",
+  "by": "Michael Dibb",
+  "licence": "CC BY-SA 2.0",
+  "changed": "photographs looked at only; no pixel is in the game",
+  "url": "https://www.geograph.org.uk/photo/6256087"
+ },
+ {
+  "for": "landmarks",
+  "name": "GoMA: Geograph 664751, pediment",
+  "by": "Stephen Sweeney",
+  "licence": "CC BY-SA 2.0",
+  "changed": "photographs looked at only; no pixel is in the game",
+  "url": "https://www.geograph.org.uk/photo/664751"
+ },
+ {
+  "for": "landmarks",
+  "name": "GoMA: Geograph 2389409, 5016415, 3629355",
+  "by": "Thomas Nugent",
+  "licence": "CC BY-SA 2.0",
+  "changed": "photographs looked at only; no pixel is in the game",
+  "url": "https://www.geograph.org.uk"
+ },
+ {
+  "for": "landmarks",
+  "name": "GoMA: Geograph 6197744",
+  "by": "Philip Halling",
+  "licence": "CC BY-SA 2.0",
+  "changed": "photographs looked at only; no pixel is in the game",
+  "url": "https://www.geograph.org.uk/photo/6197744"
+ },
+ {
+  "for": "landmarks",
+  "name": "GoMA: Geograph 7967603",
+  "by": "Richard Webb",
+  "licence": "CC BY-SA 2.0",
+  "changed": "photographs looked at only; no pixel is in the game",
+  "url": "https://www.geograph.org.uk/photo/7967603"
+ },
+ {
+  "for": "landmarks",
+  "name": "GoMA: Geograph 8267326",
+  "by": "Scott Cormie",
+  "licence": "CC BY-SA 2.0",
+  "changed": "photographs looked at only; no pixel is in the game",
+  "url": "https://www.geograph.org.uk/photo/8267326"
+ },
+ {
+  "for": "landmarks",
+  "name": "GoMA: Geograph 8163862",
+  "by": "Brian Deegan",
+  "licence": "CC BY-SA 2.0",
+  "changed": "photographs looked at only; no pixel is in the game",
+  "url": "https://www.geograph.org.uk/photo/8163862"
+ },
+ {
+  "for": "landmarks",
+  "name": "GoMA: Geograph 8367979",
+  "by": "Richard Sutcliffe",
+  "licence": "CC BY-SA 2.0",
+  "changed": "photographs looked at only; no pixel is in the game",
+  "url": "https://www.geograph.org.uk/photo/8367979"
+ },
+ {
+  "for": "landmarks",
+  "name": "Queen Street, Commons: \"2025 at Glasgow Queen Street station\" exterior, Dundas Street entrance, on the concourse (1)",
+  "by": "Geof Sheppard",
+  "licence": "CC BY-SA 4.0",
+  "changed": "photographs looked at only; no pixel is in the game"
+ },
+ {
+  "for": "landmarks",
+  "name": "Queen Street, Commons: \"40 George Square, Glasgow (north side) 40\", \"20-30 George Square, Glasgow, (west side)\"",
+  "by": "dave souza",
+  "licence": "CC BY-SA 4.0",
+  "changed": "photographs looked at only; no pixel is in the game"
+ },
+ {
+  "for": "landmarks",
+  "name": "Queen Street, Commons: \"Glasgow City - Merchants' House - 2026-09-07\" 001 and 002",
+  "by": "Crowsus",
+  "licence": "CC BY-SA 4.0",
+  "changed": "photographs looked at only; no pixel is in the game"
+ },
+ {
+  "for": "landmarks",
+  "name": "Queen Street, Commons: \"DSCN3222 Queen Street Station from roof of College\", \"Merchants House from roof of Glasgow College\" (cropped)",
+  "by": "AlasdairW",
+  "licence": "CC BY-SA 4.0",
+  "changed": "photographs looked at only; no pixel is in the game"
+ },
+ {
+  "for": "landmarks",
+  "name": "Queen Street, Commons: \"Queen Street railway station Glasgow\"",
+  "by": "MSeses",
+  "licence": "CC BY-SA 4.0",
+  "changed": "photographs looked at only; no pixel is in the game"
+ },
+ {
+  "for": "landmarks",
+  "name": "Queen Street, Commons: \"Glasgow Queen Street East Entrance\"",
+  "by": "Horep",
+  "licence": "CC0 1.0",
+  "changed": "photographs looked at only; no pixel is in the game"
+ },
+ {
+  "for": "landmarks",
+  "name": "Queen Street: Geograph 2879211, 2879214",
+  "by": "kim traynor",
+  "licence": "CC BY-SA 2.0",
+  "changed": "photographs looked at only; no pixel is in the game",
+  "url": "https://www.geograph.org.uk"
+ },
+ {
+  "for": "landmarks",
+  "name": "Queen Street: Geograph 4017322, 3442402, 4685716, 5397432, 4685698",
+  "by": "Thomas Nugent",
+  "licence": "CC BY-SA 2.0",
+  "changed": "photographs looked at only; no pixel is in the game",
+  "url": "https://www.geograph.org.uk"
+ },
+ {
+  "for": "landmarks",
+  "name": "Queen Street: Geograph 7361384, 7764389",
+  "by": "Richard Sutcliffe",
+  "licence": "CC BY-SA 2.0",
+  "changed": "photographs looked at only; no pixel is in the game",
+  "url": "https://www.geograph.org.uk"
+ },
+ {
+  "for": "landmarks",
+  "name": "Queen Street: Geograph 8108659 (platforms)",
+  "by": "habiloid",
+  "licence": "CC BY-SA 2.0",
+  "changed": "photographs looked at only; no pixel is in the game",
+  "url": "https://www.geograph.org.uk/photo/8108659"
+ },
+ {
+  "for": "sound",
+  "name": "Hielanmans Umbrella, 259 Argyle St, Glasgow G2 8DL, UK - AMBUrbn Hielanmans Umbrella Glasgow Argyle Street 02052021 1128BST 48khz 16bit",
+  "by": "Steven Ramage",
+  "url": "https://archive.org/details/aporee_53083_60663",
+  "licence": "CC BY 3.0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "Glasgow Central Train Station, Ambience.  August 26, 2022",
+  "by": "Robert.Crosley",
+  "url": "https://freesound.org/people/Robert.Crosley/sounds/729995/",
+  "licence": "CC BY 4.0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "Caledonian Railway Bridge, Glasgow, trains passing, traffic, human activity",
+  "by": "Sandy-Ogilvie",
+  "url": "https://freesound.org/people/Sandy-Ogilvie/sounds/827392/",
+  "licence": "CC0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "beneath bridge central station 5",
+  "by": "lonerdroner",
+  "url": "https://freesound.org/people/lonerdroner/sounds/710129/",
+  "licence": "CC0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "Crowd Noise morning 1.wav",
+  "by": "iamazerrad",
+  "url": "https://freesound.org/people/iamazerrad/sounds/274363/",
+  "licence": "CC0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "The Busy Sounds Of The City On A Rainy Day",
+  "by": "Syphon64",
+  "url": "https://freesound.org/people/Syphon64/sounds/140156/",
+  "licence": "CC0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "river clyde to glasgow green 5",
+  "by": "lonerdroner",
+  "url": "https://freesound.org/people/lonerdroner/sounds/712345/",
+  "licence": "CC0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "river clyde to glasgow green 7",
+  "by": "lonerdroner",
+  "url": "https://freesound.org/people/lonerdroner/sounds/712347/",
+  "licence": "CC0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "170603_0041 dawsholm park with jess thunderstorm.wav",
+  "by": "noisyninja",
+  "url": "https://freesound.org/people/noisyninja/sounds/394719/",
+  "licence": "CC BY 4.0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "street_sounds.mp3",
+  "by": "3bagbrew",
+  "url": "https://freesound.org/people/3bagbrew/sounds/59570/",
+  "licence": "CC0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "1112_131231 glasgow green (original)",
+  "by": "lonerdroner",
+  "url": "https://freesound.org/people/lonerdroner/sounds/710435/",
+  "licence": "CC0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "110724_bellGlenlee.wav",
+  "by": "Andy_Gardner",
+  "url": "https://freesound.org/people/Andy_Gardner/sounds/125437/",
+  "licence": "CC0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "seagulls.WAV",
+  "by": "inchadney",
+  "url": "https://freesound.org/people/inchadney/sounds/78389/",
+  "licence": "CC BY 4.0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "Kelvingrove Park. Ambient Sound 40m approx from skateramp.wav",
+  "by": "noisyninja",
+  "url": "https://freesound.org/people/noisyninja/sounds/209950/",
+  "licence": "CC BY 4.0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "Parkhead_Night_Ambience_CityScape_SparseTraffic",
+  "by": "Sandy-Ogilvie",
+  "url": "https://freesound.org/people/Sandy-Ogilvie/sounds/817804/",
+  "licence": "CC0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "Rain and Wind on Bin Shelter, Blackbird",
+  "by": "Sandy-Ogilvie",
+  "url": "https://freesound.org/people/Sandy-Ogilvie/sounds/849301/",
+  "licence": "CC0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "Train arrives and departs Queen Street Station, Glasgow.  August 26, 2022.  1330 hours.",
+  "by": "Robert.Crosley",
+  "url": "https://freesound.org/people/Robert.Crosley/sounds/730018/",
+  "licence": "CC BY 4.0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "Rain after Thunder from Shed 2013-07-25 4.wav",
+  "by": "noisyninja",
+  "url": "https://freesound.org/people/noisyninja/sounds/197208/",
+  "licence": "CC BY 4.0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "Glasgow1203_TubeInB.wav",
+  "by": "MacFerret_20",
+  "url": "https://freesound.org/people/MacFerret_20/sounds/150417/",
+  "licence": "CC0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "Glasgow1203_TubeOutInB.wav",
+  "by": "MacFerret_20",
+  "url": "https://freesound.org/people/MacFerret_20/sounds/150418/",
+  "licence": "CC0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "Subway Underground The Tube The Metro",
+  "by": "Syphon64",
+  "url": "https://freesound.org/people/Syphon64/sounds/135209/",
+  "licence": "CC0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "Train to Milngavie, Scotland.  August 26, 2022.  1340 hours.",
+  "by": "Robert.Crosley",
+  "url": "https://freesound.org/people/Robert.Crosley/sounds/730019/",
+  "licence": "CC BY 4.0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "Walking in GLASGOW - Scotland (UK) - 4K 60fps (UHD).webm",
+  "by": "POPtravel",
+  "url": "https://commons.wikimedia.org/wiki/File:Walking_in_GLASGOW_-_Scotland_(UK)_-_4K_60fps_(UHD).webm",
+  "licence": "CC BY 3.0",
+  "changed": "short takes cut out, filtered, faded; voices taken apart into syllables in a new order, so that no words are left"
+ },
+ {
+  "for": "sound",
+  "name": "Shop doors, clubs, terraces, lanes, motorway and rail bridges as places of sounds",
+  "by": "OpenStreetMap contributors",
+  "url": "https://www.openstreetmap.org/copyright",
+  "licence": "ODbL 1.0",
+  "changed": "positions picked out"
+ },
+ {
+  "for": "vehicles",
+  "name": "Peugeot 3008",
+  "by": "David_Holiday",
+  "url": "https://sketchfab.com/3d-models/peugeot-3008-3e5e14fdb1f94f25a5b572caf518f55d",
+  "licence": "CC BY 4.0",
+  "changed": "straightened, scaled to the real length, thinned to four distances, police livery, lamps and plates added"
+ },
+ {
+  "for": "vehicles",
+  "name": "Zilla Slab",
+  "by": "The Mozilla Foundation, Typotheque",
+  "url": "https://github.com/google/fonts/tree/main/ofl/zillaslab",
+  "licence": "OFL 1.1",
+  "changed": "drawn into the police livery picture"
+ },
+ {
+  "for": "vehicles",
+  "name": "Arimo",
+  "by": "Steve Matteson",
+  "url": "https://github.com/googlefonts/arimo",
+  "licence": "OFL 1.1",
+  "changed": "drawn into the police and ambulance livery picture"
+ },
+ {
+  "name": "Suzuki Swift",
+  "by": "Casacade Models",
+  "url": "https://sketchfab.com/3d-models/218c3c0c6afd4d0eb343bd50d8868fd0",
+  "for": "cars",
+  "licence": "CC BY 4.0",
+  "changed": "small hatchback; set straight and to its real length, repainted, British plates, driver, simplified to four levels of detail"
+ },
+ {
+  "name": "Citroen C1",
+  "by": "3DDomino",
+  "url": "https://sketchfab.com/3d-models/334053c217c749c2ab12f664050c9435",
+  "for": "cars",
+  "licence": "CC BY 4.0",
+  "changed": "city car; set straight and to its real length, repainted, British plates, driver, simplified to four levels of detail"
+ },
+ {
+  "name": "Mazda 3 Hatchback vector",
+  "by": "Antonis_zks",
+  "url": "https://sketchfab.com/3d-models/4a169a5dec9f4407a47aa9b74f6bf5e4",
+  "for": "cars",
+  "licence": "CC BY 4.0",
+  "changed": "family hatchback; set straight and to its real length, repainted, British plates, driver, simplified to four levels of detail"
+ },
+ {
+  "name": "2015 Hyundai Tucson",
+  "by": "razor24",
+  "url": "https://sketchfab.com/3d-models/7674a3bd168a451daf73fc0a33d39589",
+  "for": "cars",
+  "licence": "CC BY 4.0",
+  "changed": "compact SUV; set straight and to its real length, repainted, British plates, driver, simplified to four levels of detail"
+ },
+ {
+  "name": "2014 Fiat Ducato",
+  "by": "razor24",
+  "url": "https://sketchfab.com/3d-models/8a651ad182414bb0a8b6c6d8d5bd7c01",
+  "for": "cars",
+  "licence": "CC BY 4.0",
+  "changed": "panel van, drawn out to the long wheelbase and high roof; set straight and to its real length, repainted, British plates, driver, simplified to four levels of detail"
+ },
+ {
+  "name": "Skoda Octavia RS",
+  "by": "vershinin.nvkz",
+  "url": "https://sketchfab.com/3d-models/852ea89f86e647998b11b7eb9cac6f8a",
+  "for": "cars",
+  "licence": "CC BY 4.0",
+  "changed": "liftback; set straight and to its real length, repainted, British plates, driver, simplified to four levels of detail"
+ },
+ {
+  "name": "Mercedes E Class W212",
+  "by": "Peter_D",
+  "url": "https://sketchfab.com/3d-models/119c5e10733142b197aa53b86f6aeb04",
+  "for": "cars",
+  "licence": "CC BY 4.0",
+  "changed": "saloon; set straight and to its real length, repainted, British plates, driver, simplified to four levels of detail"
+ },
+ {
+  "name": "Dhl delivery van",
+  "by": "memoov",
+  "url": "https://sketchfab.com/3d-models/6f952a34d1f44905af42c803cba2805f",
+  "for": "cars",
+  "licence": "CC BY 4.0",
+  "changed": "small van; its own lettering taken off; set straight and to its real length, repainted, British plates, driver, simplified to four levels of detail"
+ },
+ {
+  "name": "Range Rover Evoque",
+  "by": "minghauLoh",
+  "url": "https://sketchfab.com/3d-models/e0bb09118ab84fe0a0530bd0df2fd74a",
+  "for": "cars",
+  "licence": "CC BY 4.0",
+  "changed": "SUV; set straight and to its real length, repainted, British plates, driver, simplified to four levels of detail"
+ },
+ {
+  "for": "cars",
+  "name": "Peugeot 3008",
+  "by": "David_Holiday",
+  "url": "https://sketchfab.com/3d-models/peugeot-3008-3e5e14fdb1f94f25a5b572caf518f55d",
+  "licence": "CC BY 4.0",
+  "changed": "family SUV; set straight, to its real length, repainted, British plates, driver, simplified to four levels of detail"
+ },
+ {
+  "for": "shops",
+  "name": "Open typefaces for brand lettering: Alegreya Sans, Amatic SC, Anton, Archivo, Archivo Black, Archivo Narrow, Arizonia, Bangers, Barlow Condensed, Bebas Neue, Caveat, Chewy, Cormorant Garamond, Cormorant SC, Dosis, Figtree, Fira Sans, Fredoka, Great Vibes, Hanken Grotesk, Hind, Inter, Jost, Kanit, Kaushan Script, Lato, Libre Baskerville, Libre Caslon Text, Mada, Metamorphous, Michroma, Mukta, Nunito, Nunito Sans, Open Sans, Outfit, Playball, Playfair Display, Poppins, Quicksand, Rokkitt, Rubik, Sen, Sofia Sans, Source Sans 3, Sriracha, Tinos, Titillium Web, Urbanist, Varela Round",
+  "by": "their designers, as named on each page of Google Fonts",
+  "url": "https://fonts.google.com",
+  "licence": "SIL Open Font License 1.1 (each as stated on its page)",
+  "changed": "single names set, cut and turned into plain polygons"
+ },
+ {
+  "for": "shops",
+  "name": "Simple Icons",
+  "by": "Simple Icons contributors",
+  "url": "https://simpleicons.org",
+  "licence": "CC0 1.0",
+  "changed": "outlines of some shop marks traced into plain polygons; the marks belong to their owners"
+ },
+ {
+  "for": "shops",
+  "name": "Wikimedia Commons: drawings of shop marks",
+  "by": "Wikimedia Commons contributors; the marks belong to their owners",
+  "url": "https://commons.wikimedia.org/wiki/Category:SVG_logos",
+  "licence": "public domain (text logos), CC0 or CC BY, as stated on each file's own page",
+  "changed": "traced into plain polygons, colours set to those of the signs"
+ },
+ {
+  "for": "reels",
+  "name": "DM Mono",
+  "by": "Colophon Foundry (The DM Mono Project Authors)",
+  "url": "https://github.com/googlefonts/dm-mono",
+  "licence": "SIL Open Font License 1.1",
+  "changed": "nothing"
+ },
+ {
+  "for": "shops",
+  "name": "Food Hygiene Rating Scheme data",
+  "by": "Food Standards Scotland and the Food Standards Agency",
+  "url": "https://ratings.food.gov.uk",
+  "licence": "Open Government Licence v3.0",
+  "changed": "used to check names and places of food shops"
+ },
+ {
+  "for": "far",
+  "name": "Sentinel-2 satellite pictures, 2025",
+  "by": "European Union, Copernicus programme",
+  "url": "https://dataspace.copernicus.eu",
+  "licence": "Copernicus Sentinel data terms",
+  "changed": "Contains modified Copernicus Sentinel data 2025: colours of the land far off"
+ },
+ {
+  "for": "landmarks",
+  "name": "Carved and cast ornament on the buildings",
+  "by": "Open Glasgow",
+  "licence": "CC BY 4.0",
+  "changed": "modelled for this game"
+ },
+ {
+  "for": "bridges",
+  "name": "Railway track, bridges and viaducts",
+  "by": "Open Glasgow, shapes from OpenStreetMap and LiDAR",
+  "licence": "CC BY 4.0",
+  "changed": "modelled for this game"
+ }
+]

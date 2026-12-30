@@ -1,0 +1,30 @@
+import * as THREE from 'three/webgpu'; import * as TSL from 'three/tsl'; import { STAIN } from './set';
+type N = any; const { attribute, cameraPosition, cos, exp, float, floor, fract, Fn, int, max, mix, positionWorld, select, sin, smoothstep, step, uv, varying, vec2, vec3, vec4 } = TSL as any;
+  export const MELT = { small: [90, 190], broad: [230, 330], all: 1.75 };
+const h1 = (a: N): N => fract(sin(a.mul(78.233)).mul(43758.5453)), lane = (x: N): N => { const i: N = floor(x), f: N = fract(x); return mix(h1(i), h1(i.add(1)), f.mul(f).mul(float(3).sub(f.mul(2)))); };
+export const drift = (x: N, y: N): N => { const w: N = x.add(sin(y.mul(.7).add(x.mul(.4))).mul(.16)); return lane(w.mul(.47)).mul(.5).add(lane(w.mul(1.13).add(17)).mul(.33)).add(lane(w.mul(2.7).add(41)).mul(.17)); };
+export function stains(skins: N): THREE.Material {
+  const m = new THREE.MeshBasicNodeMaterial(), A: N = attribute('iA', 'vec4'), B: N = attribute('iB', 'vec4'), D: N = attribute('iD', 'vec4'), c = cos(A.w), s = sin(A.w), flat = (n: N): N => varying(n).setInterpolation('flat');
+  const p: N = attribute('position', 'vec3'), kind0: N = floor(B.z.div(8)), up0: N = kind0.sub(STAIN.foot).abs().lessThan(.5), x: N = p.x.mul(B.x), y: N = select(up0, p.y.mul(B.y), p.y.sub(1).mul(B.y));
+  m.positionNode = vec3(x.mul(c).sub(sin(A.w).mul(.012)), y, x.mul(s).add(cos(A.w).mul(.012))).add(A.xyz);
+  m.fragmentNode = Fn(() => {
+    const q: N = uv(), W: N = flat(B.x), H: N = flat(B.y), kind: N = flat(kind0), k: N = flat(fract(B.z.div(8)).mul(8).div(4)), seed: N = flat(D.w), along: N = flat(vec2(c, s)), P: N = positionWorld, M: N = vec2(P.x.mul(along.x).add(P.z.mul(along.y)), P.y), is = (n: number): N => kind.sub(n).abs().lessThan(.5);
+    const u: N = q.x.sub(.5).mul(2).toVar(), ex: N = u.abs().oneMinus().mul(W).mul(.5).toVar(), d: N = q.y.oneMinus().mul(H).toVar(), t: N = q.y.oneMinus().toVar(), lay = (v: N, l: number): N => skins.sample(v).depth(int(l));
+    const run: N = lay(vec2(M.x.div(2.6).add(seed.mul(3)), M.y.div(11)), 2).x.toVar(), spot: N = lay(M.div(2.9).add(seed), 0).x.toVar(), grit: N = lay(M.div(.8).add(seed.mul(5)), 5).x.toVar(), sag: N = drift(M.x.add(seed.mul(31)), M.y).toVar(), soft: N = smoothstep(0, .22, ex).toVar(), rag: N = spot.mul(.75).add(grit.mul(.25)).add(run.mul(.3)).sub(.15).toVar();
+    const sq = (n: N): N => { const v: N = n.toVar(); return v.mul(v); };
+      const fade = (L: N): N => { const q0: N = d.div(max(L, .05)).clamp(0, 1).oneMinus(); return q0.mul(q0).mul(float(3).sub(q0.mul(2))); };
+    const soot = vec3(.31, .285, .262), green = vec3(.5, .53, .36), a: N = float(0).toVar(), tint: N = vec3(soot).toVar();
+    { const e: N = u.abs().sub(.84).mul(W).mul(.5), w: N = d.mul(.11).add(.075), one: N = h1(floor(M.x.mul(.8)).add(seed.mul(9)).add(step(0, u).mul(3.7))), ends: N = exp(sq(e.div(w)).negate()).mul(fade(H.mul(one.mul(.8).add(.2)))).mul(one.mul(.5).add(.2)); a.assign(select(is(STAIN.sill), ends.add(exp(d.mul(-5.5)).mul(.42).mul(soft)).mul(rag.add(.55)), a)); }
+    a.assign(select(is(STAIN.ledge), fade(H.mul(sag.mul(1.25).add(.12))).mul(rag.mul(.95).add(.22)).mul(.86).add(exp(d.mul(-8)).mul(.34)), a));
+    a.assign(select(is(STAIN.pier), exp(sq(u.add(run.sub(.5).mul(.5))).mul(-3.2)).mul(smoothstep(0, .3, ex)).mul(fade(H.mul(sag.mul(.6).add(.55)))).mul(rag.mul(.7).add(.25)).mul(.75), a));
+    { const e: N = u.abs().mul(W).mul(.5), g: N = exp(e.mul(e).mul(-15)).mul(sag.mul(.7).add(.3)).mul(rag.mul(.8).add(.3)), wet: N = smoothstep(.45, 1, t.add(spot.sub(.5).mul(.5))); a.assign(select(is(STAIN.pipe), g.mul(.8).mul(smoothstep(0, .05, t)).mul(smoothstep(1, .85, t)), a)); tint.assign(select(is(STAIN.pipe), mix(soot, green, wet.mul(.6)), tint)); }
+    { const h: N = q.y.mul(H), g: N = exp(h.div(H).mul(-3.1)).mul(rag.mul(1.1).add(.12)).add(smoothstep(.13, .02, h).mul(.35)); a.assign(select(is(STAIN.foot), g.mul(.8).mul(smoothstep(1, .7, q.y)), a)); tint.assign(select(is(STAIN.foot), mix(vec3(.34, .31, .27), green, smoothstep(.62, .35, spot).mul(.45)), tint)); }
+    { const mid: N = run.sub(.5).mul(.7), e: N = u.sub(mid).mul(W).mul(.5), w: N = W.mul(mix(.24, .13, t)), g: N = exp(sq(e.div(w)).negate()).mul(fade(H.mul(sag.mul(.4).add(.7)))); a.assign(select(is(STAIN.leak), g.mul(rag.mul(.7).add(.35)).mul(.85), a)); tint.assign(select(is(STAIN.leak), mix(soot, green, smoothstep(.6, 0, e.abs().div(w)).mul(.3)), tint)); }
+    { const g: N = fade(H.mul(sag.mul(.7).add(.45))).mul(smoothstep(0, .35, ex)).mul(run.mul(.8).add(.35)); a.assign(select(is(STAIN.wash), g.mul(.75), a)); tint.assign(select(is(STAIN.wash), vec3(1.36, 1.35, 1.32), tint)); const v: N = smoothstep(.6, .72, run.mul(.35).add(grit.mul(.65))).mul(fade(H.mul(sag.add(.3)))); a.assign(select(is(STAIN.birds), v.mul(soft), a)); tint.assign(select(is(STAIN.birds), vec3(1.95, 1.95, 1.88), tint)); }
+    { const g: N = smoothstep(0, .3, t.add(spot.sub(.5).mul(.24))).mul(fade(H)).mul(exp(sq(u.add(run.sub(.5).mul(.6))).mul(-3.6)).sub(.03).max(0)); a.assign(select(is(STAIN.damp), g.mul(rag.mul(.9).add(.2)).mul(.62), a)); tint.assign(select(is(STAIN.damp), mix(soot, green, smoothstep(.4, .7, spot).mul(.4)), tint)); }
+    a.assign(select(is(STAIN.veil), fade(H.mul(sag.mul(.8).add(.4))).mul(spot.mul(.8).add(run.mul(.45)).add(.02)).mul(.8).mul(smoothstep(0, mix(.3, 1.1, smoothstep(1, 5, W)), ex)), a));
+    const far: N = P.sub(cameraPosition).length(), broad: N = is(STAIN.ledge).or(is(STAIN.veil)).or(is(STAIN.damp)).or(is(STAIN.pipe)).or(is(STAIN.wash)), melt: N = select(broad, smoothstep(MELT.broad[1], MELT.broad[0], far), smoothstep(MELT.small[1], MELT.small[0], far));
+    const v: N = a.mul(k).mul(melt).mul(MELT.all).clamp(0, .8).toVar(); return vec4(max(mix(vec3(1), tint, v), vec3(0)), 1);
+  })();
+  m.blending = THREE.CustomBlending; m.blendEquation = THREE.AddEquation; m.blendSrc = THREE.DstColorFactor; m.blendDst = THREE.ZeroFactor; m.blendSrcAlpha = THREE.ZeroFactor; m.blendDstAlpha = THREE.OneFactor; m.transparent = true; m.depthWrite = false; m.fog = false; m.toneMapped = false; return m;
+}

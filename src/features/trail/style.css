@@ -1,0 +1,5 @@
+/* while one records: an orange square, the miles, and how to stop, under the name of the street */
+.j-rec { display: none !important; align-items: center; gap: 8px; margin-top: 10px !important; font-feature-settings: 'tnum'; } .j-rec.on { display: flex !important; } .j.ride .j-rec.on { pointer-events: auto; }
+.j-rec i { width: 11px; height: 11px; background: var(--orange); box-shadow: 0 0 0 2px var(--paper); animation: t-beat 1.8s ease-in-out infinite; } .j-rec span { } .j-rec kbd { margin-right: 6px; text-shadow: none; } @keyframes t-beat { 50% { opacity: .45; } }
+/* the list of rides in the panel */
+.t-rides > .j-reset:first-child { margin-top: 0 !important; } .t-more { display: flex; flex-wrap: wrap; gap: 4px; padding: 2px 0 12px; } .t-more p { flex: 1 0 100%; color: var(--soft);  } .t-more .j-reset { margin: 6px 0 0 !important; } .t-rides > p { margin-top: 14px; color: var(--soft);  }
