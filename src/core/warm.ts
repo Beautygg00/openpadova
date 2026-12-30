@@ -41,7 +41,7 @@ export class Warm {
     try { if (!j) { const b = N._createNodeBuilder(o, o.material); j = this.job = { o, key, b, g: pieces(b), tick: 0 }; } j.tick = this.tick; do if (j.g.next().done) { this.job = null; const s = N._createNodeBuilderState(j.b); if (!j.b.objectSpecific) N.nodeBuilderCache.set(key, s); s.usedTimes++; N.get(o).nodeBuilderState = s; return true; } while (this.spent + performance.now() - t < this.limit); return false; } catch { this.job = null; return true; }
   }
    
-  private get limit() { return this.titled ? Math.min(45, Math.max(14, this.used)) : this.hurry ? 10 : 3; } private used = 0;
+  private get limit() { return this.veiled ? 60 : this.titled ? Math.min(45, Math.max(14, this.used)) : this.hurry ? 10 : 3; } private used = 0;
    
   get idle() { return this.pending === 0 && !this.ripe.length && !this.fresh.length && !this.now.length && !this.cur.size && !this.ups.length && !this.bits.length; }
    
@@ -50,6 +50,7 @@ export class Warm {
     return () => { if (all.size) { for (const o of on()) if (all.has(o)) return false; all.clear(); } if (wait) { wait--; last = this.made; return false; } for (const n of this.under) if (n <= last) return false; return true; };
   }
     private get open() { return !!(this.ctx as any).curtain; }
+    private get veiled() { return !!(this.ctx as any).veiled; }
     private get titled() { return !!(this.ctx as any).titled; }
     private get hurry() { return this.titled || !!(this.ctx as any).hurry; }
     settled = false;
@@ -64,18 +65,18 @@ export class Warm {
    
   begin(n: number, bytes: number, used = 0) {
     this.drawing = true; this.used = used; this.reap(); const d = this.r.drawingPipeline; if (d && d !== this.pipe) this.hook(d); if (this.tick++ % (this.settled ? 90 : 8) === 0) this.scan(); this.now.length = 0;
-    this.spent = used > 4 && !this.hurry && this.lazy++ < 2 ? used : this.lazy = 0; this.ran.main = this.ran.sun = false; this.send(this.open ? 1e9 : PICTURES() * (this.hurry ? 3 : 1)); if (this.bits.length || this.slow.length) bytes = this.pour(this.open ? 1e9 : bytes); const scene = this.ctx.scene, cur = this.cur;
+    this.spent = used > 4 && !this.hurry && this.lazy++ < 2 ? used : this.lazy = 0; this.ran.main = this.ran.sun = false; this.send(this.open ? 1e9 : PICTURES() * (this.veiled ? 8 : this.hurry ? 3 : 1)); if (this.bits.length || this.slow.length) bytes = this.pour(this.open ? 1e9 : bytes); const scene = this.ctx.scene, cur = this.cur;
     if (this.open) { if (cur.size) { this.fresh.unshift(...cur.values()); cur.clear(); } while (n > 0 && this.fresh.length) { const y = this.fresh.shift()!; this.young.delete(y.kind); if (attached(y.o, scene)) { this.now.push(y.o); n--; } } }
-    else { while (cur.size < (this.hurry ? 24 : 6) && this.fresh.length) { const y = this.fresh.shift()!; cur.set(y.o, y); }
+    else { while (cur.size < (this.veiled ? 64 : this.hurry ? 24 : 6) && this.fresh.length) { const y = this.fresh.shift()!; cur.set(y.o, y); }
       for (const y of [...cur.values()]) { y.miss = 0; if (attached(y.o, scene)) continue; cur.delete(y.o); const o = this.rest.find(o => this.kindOf.get(o) === y.kind && attached(o, scene)); if (o) cur.set(o, { ...y, o, main: false, sun: !o.castShadow, age: 0 }); else { this.young.delete(y.kind); this.kinds.delete(y.kind); } } }
-    if (this.rest.length) { let k = 0; for (const o of this.rest as Mesh[]) { if (!attached(o, scene)) { this.due.delete(o); continue; } if (bytes <= 0 || this.now.length > 60 || cur.has(o) || this.young.has(this.kindOf.get(o)!)) { this.rest[k++] = o; continue; } bytes -= size(o) + 4000; this.now.push(o); } this.rest.length = k; }
+    if (this.rest.length) { let k = 0; for (const o of this.rest as Mesh[]) { if (!attached(o, scene)) { this.due.delete(o); continue; } if (bytes <= 0 || this.now.length > (this.veiled ? 240 : 60) || cur.has(o) || this.young.has(this.kindOf.get(o)!)) { this.rest[k++] = o; continue; } bytes -= size(o) + 4000; this.now.push(o); } this.rest.length = k; }
   }
   end() {
     this.drawing = false; for (const o of this.now) if (this.short(o)) this.slow.push(o); else this.due.delete(o); this.now.length = 0;
     for (const y of this.cur.values()) { if (this.ran.main && !(y.miss & 1)) y.main = true; if (this.ran.sun && !(y.miss & 2) || ++y.age > 60 && !this.ran.sun) y.sun = true; if (y.main && y.sun || y.age > 600) { this.young.delete(y.kind); this.due.delete(y.o); this.cur.delete(y.o); } }  
   }
    
-  private reap() { if (!this.ripe.length || !this.finish) return; const t = performance.now(), most = this.titled ? 12 : this.hurry ? 6 : 2; do { const w = this.ripe.shift()!; try { this.finish(w.o, w.p); } catch (e) { console.warn('warm:', e); } for (const n of w.n) { this.pending--; this.under.delete(n); } } while (this.ripe.length && performance.now() - t < most); }
+  private reap() { if (!this.ripe.length || !this.finish) return; const t = performance.now(), most = this.veiled ? 40 : this.titled ? 12 : this.hurry ? 6 : 2; do { const w = this.ripe.shift()!; try { this.finish(w.o, w.p); } catch (e) { console.warn('warm:', e); } for (const n of w.n) { this.pending--; this.under.delete(n); } } while (this.ripe.length && performance.now() - t < most); }
    
   private short(o: any) { if (!this.bits.length) return false; const b = this.r.backend, g = o.geometry; for (const a of [g.index, ...Object.values(g.attributes)] as any[]) if (a) { const k = a.isInterleavedBufferAttribute ? a.data : a;   if (b.has(k) && this.bits.some(q => q.buffer === b.get(k).bufferGPU)) return true; } return false; }
    
@@ -101,7 +102,7 @@ export class Warm {
      
     d.finishRenderList = (l: any) => { if (l.scene === this.ctx.scene && l.camera === this.cam) {
       const main = this.cam === this.ctx.camera, push = (o: any) => { if (!o.layers.test(this.cam.layers) || main && o.material.userData?.shadowOnly) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) d.pushRenderItem(l, o, o.geometry, m, 0, 0, NONE, this.clip); };
-      if (!this.open && (!this.settled || this.young.size || this.due.size)) for (const a of [l.opaque, l.transparent, l.transparentDoublePass] as any[][]) { let k = 0; for (const e of a) { const o = e.object; if (!this.known.has(o)) this.meet(o); if (!this.hidden(o)) a[k++] = e; } a.length = this.titled && !(this.ctx as any).flyable ? 0 : k; }
+      if (!this.open && (!this.settled || this.young.size || this.due.size)) for (const a of [l.opaque, l.transparent, l.transparentDoublePass] as any[][]) { let k = 0; for (const e of a) { const o = e.object; if (!this.known.has(o)) this.meet(o); if (!this.hidden(o)) a[k++] = e; } a.length = this.veiled || this.titled && !(this.ctx as any).flyable ? 0 : k; }
       for (const o of this.now) push(o); this.ran[main ? 'main' : 'sun'] = true; if (!this.open) for (const y of this.cur.values()) if (main ? !y.main : !y.sun) push(y.o);
     } finish.call(d, l); };
   }

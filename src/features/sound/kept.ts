@@ -1,0 +1,4 @@
+/** What Padova plays. Everything that Open Glasgow made out of sine waves is left out: the low thud at every bump ("bloop"), pedal, gear and rattle, the wheels' double knock on slabs and setts, horns, chirps, bells, engines, music, babble. So are its British voices and sirens, and the cooing.
+ *  Left are noise (tyres, wind, rain, trees, water) and recordings (air of the town, passing cars, steps, crowd, wings, dogs, thunder, the bicycle bell), and one dry knock for a real crash. A name that is not here is never made, loaded or played. */
+const NAMES = new Set(['pink', 'hiss', 'spray', 'wind', 'chain', 'pawl', 'lane', 'canyon', 'row', 'open', 'under', 'far', 'near', 'drizzle', 'downpour', 'river', 'branches', 'town', 'green', 'nightair', 'roofrain', 'wall', 'diesel', 'wings', 'trill0', 'trill1', 'thunder0', 'calls']);
+export const kept = (name: string) => NAMES.has(name) || /^(pass|throng|s-[a-z]+)\d+$/.test(name);

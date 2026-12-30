@@ -103,16 +103,10 @@
   function press() { if (T.pressed || !standing || ask.has('hold') || !T.can && !robot) return; T.pressed = performance.now(); button.disabled = true; T.start(); T.tilt(); tell(); }
   /** The first press of all, on a loading page or on Entra: from here there is sound. */
   T.start = function () { if (!robot && T.first === undefined) { T.loud(); sound(); } T.wide(); };
-  /** Bells from far away, set in the press itself so that nothing that comes late can leave the way in silent: synthesised, no recording. journey/air.ts lets them go at the landing.
-   *  T.first: when the first one rang, on the context's clock; T.lead: their one knob. */
+  /** Opens the page's one sound output inside the press, as browsers ask; it stays silent until the flight (journey/air.ts) and the streets (features/sound). T.first: when, on its clock. */
   function sound() {
-    var C = window.AudioContext || window.webkitAudioContext, a, t, bus, far, all = .8; try { a = T.ac = T.ac || new C({ latencyHint: .04 }); a.resume().catch(function () {}); } catch (e) { return; /* no sound here */ }
-    try { var had = JSON.parse(localStorage.getItem('padovainbici-settings') || '{}') || {}; all = had.volume === undefined ? .8 : had.volume; } catch (e) { /* private windows */ }
-    t = T.first = a.currentTime + .03; bus = T.lead = a.createGain(); bus.gain.value = all * all * 1.1; far = a.createBiquadFilter(); far.type = 'lowpass'; far.frequency.value = 1500; far.connect(bus); bus.connect(a.destination);
-    // hum, prime, minor third, fifth, octave and two above: [times the prime, loudness, seconds it rings]
-    var bell = function (hz, at, v) { [[.5, .5, 5], [1, .8, 3.4], [1.2, .5, 2.4], [1.5, .22, 1.7], [2, .75, 2], [2.52, .2, .9], [3, .16, .7]].forEach(function (p) { var o = a.createOscillator(), g = a.createGain(); o.frequency.value = hz * p[0] * (1 + (Math.random() - .5) * .002); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(p[1] * v, at + .012); g.gain.setTargetAtTime(0, at + .012, p[2]); o.connect(g).connect(far); o.start(at); o.stop(at + p[2] * 6); }); };
-    // three bells, each swinging at its own pace, coming together and apart, for a minute and a half
-    [[207.7, 5.2, 0, .055], [261.6, 3.9, 2.6, .036], [311.1, 3.25, 7.8, .028]].forEach(function (b) { for (var s = b[2]; s < 88; s += b[1]) bell(b[0], t + s, b[3] * (.75 + Math.random() * .4) * Math.min(1, (92 - s) / 20)); });
+    var C = window.AudioContext || window.webkitAudioContext, a; try { a = T.ac = T.ac || new C({ latencyHint: .04 }); a.resume().catch(function () {}); } catch (e) { return; /* no sound here */ }
+    T.first = a.currentTime + .03;
   }
   button.onclick = press; addEventListener('keydown', function (e) { if (standing && T.anyKey) { if (!e.metaKey && !e.ctrlKey && !e.altKey && !/^(F\d+|Tab|Shift|Caps)/.test(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) T.anyKey(); } } else if (standing && !e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey && (e.key === 'Enter' || e.key === ' ') && !(e.target && e.target.tagName === 'A')) { e.preventDefault(); press(); } }, true);
   // robots that press by themselves see no pictures

@@ -1,4 +1,4 @@
-import { clamp, ramp, rnd, Strip, type Mix } from './mix'; import { Bed } from './beds'; import { makeOf, Vehicle } from './traffic'; import { blow, FIRM, hornOf, LONG, pitchOf, polite } from './horns'; import type { Now, Water } from './now'; import { ACTS } from './make-busk'; import { Mouths } from './mouths'; import { Places } from './portraits'; import { Pack } from './cuts'; import { Near } from './near';
+import { clamp, ramp, rnd, Strip, type Mix } from './mix'; import { Bed } from './beds'; import { makeOf, Vehicle } from './traffic'; import { blow, FIRM, hornOf, LONG, pitchOf, polite } from './horns'; import type { Now, Water } from './now'; import { ACTS } from './make-busk'; import { Mouths } from './mouths'; import { Places } from './portraits'; import { Pack } from './cuts'; import { Near } from './near'; import { kept } from './kept';
 
  
 export const LOTS = { high: [8, 10, 15, 4, 6, 3], low: [5, 5, 8, 3, 0, 0] };
@@ -15,7 +15,6 @@ const KINDS: Record<string, Partial<Thing>> = {
   train: { play: 'train', up: 1, ref: 22, range: 420, loud: .55, dull: 6500, echo: .6 }, girder: { play: 'girder', up: 0, ref: 14, range: 300, loud: .65, dull: 5000, echo: .7 }, pips: { play: 'pips', up: 2.4, ref: 3, range: 60, loud: .22, dull: 9000, echo: .3 },
 };
  
-const KNOCK: Record<string, string> = { wall: 'wall', landmark: 'wall', tree: 'tree', bench: 'tree', car: 'car', bus: 'car', lorry: 'car', van: 'car', taxi: 'car', person: 'soft', dog: 'soft', tent: 'soft', signal: 'pole', stop: 'pole', lamp: 'pole', namesign: 'pole', rail: 'pole', pole: 'pole', bus_stop: 'pole', bike_rack: 'pole' };
  
 export type Tower = [number, number, number, number?];
 export class Single { s: Strip; until = 0; x = 0; y = 0; z = 0; vx = 0; vz = 0; level = 0; ref = 1; dull = 9000; echo = 0; src: AudioBufferSourceNode[] = []; constructor(m: Mix) { this.s = m.strip(); } }
@@ -93,7 +92,7 @@ export class City {
   private choose(n: Now, t: number) {
     const e = n.ear, B = this.busker; B.d = 1e4; for (const c of n.cars ?? []) { if (!c || c.parked || c.on === false || c.gone) continue; const d = (c.x - e.x) ** 2 + (c.z - e.z) ** 2; if (d < 13000) this.rank((this.cars.some(v => v.car === c) ? 1.5 : 1) * (makeOf(c).weight ?? 1) / (d + 12), c, this.cars.length); }
     this.deal(this.cars, v => v.car, (v, c) => v.take(c, t), t);
-    for (const i of this.things.values()) { const d = Math.hypot(i.x - e.x, i.z - e.z); if ((i.kind === 'busker' || i.kind === 'pipes') && d < B.d) { B.d = d; B.x = i.x; B.z = i.z; } if (d < i.range) { this.rank(i.loud * i.ref / (d + i.ref) * (i.kind === 'busker' || i.kind === 'pipes' ? 4 : 1)  , i, this.voices.length); this.log.add(i.kind); } }
+    for (const i of this.things.values()) { if (!i.chain && !kept(i.play)) continue; const d = Math.hypot(i.x - e.x, i.z - e.z); if ((i.kind === 'busker' || i.kind === 'pipes') && d < B.d) { B.d = d; B.x = i.x; B.z = i.z; } if (d < i.range) { this.rank(i.loud * i.ref / (d + i.ref) * (i.kind === 'busker' || i.kind === 'pipes' ? 4 : 1)  , i, this.voices.length); this.log.add(i.kind); } }
     this.deal(this.voices, v => v.it, (v, c) => v.take(c, n), t);
   }
    
@@ -160,7 +159,7 @@ export class City {
   crunch(c: any, t: number, n: Now) { this.shot(n, 'glass' + (rnd() * 3 | 0), c.x ?? n.x, c.z ?? n.z, 0, .35, 2, 11000, .15, t, .9 + rnd() * .22); }
    
   voice(o: any, t: number) { if (!o || o.id === undefined) return; const id = 'voice ' + o.id; if (!o.on || !KINDS[o.kind]) { this.things.delete(id); return; } if (o.kind === 'busker' || o.kind === 'pipes') this.street.told.busker = t; const i = this.thing(id, o.kind, o.x, o.z, t); i.who = o.who ?? null; if (ACTS.includes(o.act)) i.play = o.act; if (o.tune !== undefined) i.turn = o.tune; }
-  hit(h: any, t: number) { const o = h?.with ?? {}, k = String(o.kind ?? 'wall'), a = clamp((h.speed ?? 4) * (h.into ?? 1) / 9, .12, 1), name = KNOCK[k] ?? (o.vx !== undefined ? 'car' : 'tin'), soft = name === 'soft'; this.m.once(name, this.m.own, (.25 + .6 * a) * (soft ? .5 : 1), (.93 + rnd() * .14) * (1.06 - a * .1), t); if (a > .3 && !soft) this.m.once(a > .6 ? 'bang' : 'thump', this.m.own, .14 + a * .3, 1, t + .012); this.log.add('hit'); }
+  hit(h: any, t: number) { const a = clamp((h?.speed ?? 4) * (h?.into ?? 1) / 9, .12, 1); if (this.need('wall')) this.m.once('wall', this.m.own, .08 + .22 * a, 1.1 + rnd() * .2, t); this.log.add('hit'); }
    
   busy() { return { cars: this.cars.filter(c => c.car).map(c => `${c.car.kind} ${c.s.dist.toFixed(0)}`), things: this.voices.filter(v => v.it).map(v => `${v.it!.kind} ${v.s.dist.toFixed(0)}`), known: this.things.size, people: this.mouths.busy() }; }
 }
