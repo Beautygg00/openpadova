@@ -205,13 +205,13 @@ function waitOnStreet(T: Title) {
 function wait() {
   const gate = title();
   if (gate && asked.has('streetStart') && asked.has('cityOnly')) return waitOnStreet(gate);
-  const c = ctx as any, T = title(), t0 = performance.now(); let shown = false, over = 0, laying = false, pressed = 0, since = 0, calmly = 0, sure = false; const short = () => calm || T?.resume || !!sent || (asked.has('mobile') && !mobileTour); c.curtain = false; round = opening(ctx, top(), place); setPose(ctx, round.at(0)); go('title');
+  const c = ctx as any, T = title(), t0 = performance.now(); let shown = false, over = 0, laying = false, pressed = 0, since = 0, calmly = 0, sure = false, /** Laid but still without trees since then: a slow machine does not wait for them. */ bare = 0; const short = () => calm || T?.resume || !!sent || (asked.has('mobile') && !mobileTour); c.curtain = false; round = opening(ctx, top(), place); setPose(ctx, round.at(0)); go('title');
   ctx.cameraman = dt => {
     if (state !== 'title') return; steady = c.flyable && c.sent() && dt ? steady + 1 : 0;   if (sent) { if (found) T?.progress(standing()); } else if (laying) T?.progress(elsewhere(ctx) || short() ? 1 : c.world.laid); else if (grounded) T?.progress(.05);
     if (!shown) { if (steady < 2 && performance.now() - t0 < 15000) { setPose(ctx, round!.at(0)); return; } shown = true; T?.reveal(); }
     if (!found) return; round!.frame(Math.min(dt, .05), ctx); hear(dt); over += dt;
     if (!grounded) ready(); else if (!laying) { laying = true; if (!elsewhere(ctx) && !short()) path(); }
-    if (T && !T.none && !T.pressed) {   const now = performance.now(), whole = grounded && (short() || elsewhere(ctx) || laying && (mobileTour || c.world.laid >= 1)); c.hurry = !whole; if (whole && (mobileTour || c.warm.idle && primed())) calmly++; else calmly = 0; if (whole && (calmly > 2 || now - (since ||= now) > 1500) || now - t0 > LONGEST) { sure = true; c.hurry = false; if (sent || T.resume) T.pressed = now; else T.ready?.(); } return; }
+    if (T && !T.none && !T.pressed) {   const now = performance.now(), whole = grounded && (short() || elsewhere(ctx) || laying && (mobileTour || c.world.laid >= 1 && (c.treed || now - (bare ||= now) > 4000))); c.hurry = !whole; if (whole && (mobileTour || c.warm.idle && primed())) calmly++; else calmly = 0; if (whole && (calmly > 2 || now - (since ||= now) > 1500) || now - t0 > LONGEST) { sure = true; c.hurry = false; if (sent || T.resume) T.pressed = now; else T.ready?.(); } return; }
     if (!sure && !asked.has('shot') && !short()) {   const from = pressed ||= performance.now(), whole = laying && c.world.laid >= 1; if (whole && c.warm.idle && primed()) calmly++; else calmly = 0; if (!(calmly > 5 || whole && (since ||= performance.now()) < performance.now() - 8000) && performance.now() - from < LONGEST) { c.hurry = true; return; } }
     if (T?.up) return; if (over < .6) return;
     c.emit('start'); c.titled = false; if (!sent) T?.leave(short()); focus = place; grounded = false; state = 'fly'; if (short()) { ctx.world.along(); cut(); return; } elsewhere(ctx) ? fly(round!.speed()) : grand(round!.speed()); go('fly');

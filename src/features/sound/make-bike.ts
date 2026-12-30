@@ -4,8 +4,8 @@ export const CHAIN_RPM = 70;
 export const bike: Record<string, () => Sound> = {
   pink: () => { const g = rand(1), h = rand(2); return rms(.1, seam(pink(9, g)), seam(pink(9, h))); },
   hiss: () => rms(.1, seam(eq(white(6, rand(3)), 'hp', 300))),
-  spray: () => { const g = rand(4), x = eq(eq(white(8, g), 'hp', 1800), 'pk', 4600, .7, 6); mul(x, drift(8, 34, g), .55, 1); return rms(.1, seam(x)); },
-  wind: () => rms(.1, ...[5, 6].map(k => { const g = rand(k), x = add(eq(pink(13, g), 'lp', 900, .6), eq(eq(pink(13, g), 'lp', 170, .8), 'lp', 260), 0, 2.2); mul(x, drift(13, 5, g), .35, 1); mul(x, drift(13, .7, g), .6, 1); return seam(x, .6); })),
+  spray: () => { const g = rand(4), x = eq(eq(white(8, g), 'hp', 1800), 'pk', 4600, .7, 6); return rms(.1, seam(x)); },
+  wind: () => rms(.1, ...[5, 6].map(k => { const g = rand(k), x = add(eq(pink(13, g), 'lp', 900, .6), eq(eq(pink(13, g), 'lp', 170, .8), 'lp', 260), 0, 2.2); mul(x, drift(13, .7, g), .6, 1); return seam(x, .6); })),
   slabs: () => { const g = rand(31); return floor(31, g, put => { for (let a = 0; a < 43.2; a += .6 + g() * .3) { const d = .7 + g() * .35; put(a, d, .022); if (g() < .14) put(a + .2 + g() * .3, .45, .04); } }, .05); },
   setts: () => { const g = rand(33); return floor(33, g, put => { for (let a = 0; a < 43.8; a += .095 + g() * .035) put(a, g() < .04 ? 1.7 : .35 + g() * .65, .016 + g() * .014); }, .12); },
   planks: () => { const g = rand(35); return floor(35, g, put => { for (let k = 0; k < 293; k++) { const loose = g() < .14 ? 1.7 : 1; put(k * 44 / 293, (.4 + g() * .5) * loose, .03); if (loose > 1) put(k * 44 / 293 + .03, .6, .006); } }, .07); },
